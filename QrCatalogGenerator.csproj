@@ -24,5 +24,6 @@
     </PackageReference>
     <PackageReference Include="ClosedXML" Version="0.105.1" />
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.1" />
+    <PackageReference Include="QRCoder" Version="1.10.0" />
   </ItemGroup>
 </Project>
