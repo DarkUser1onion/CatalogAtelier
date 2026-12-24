@@ -1,15 +1,78 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             x:Class="QrCatalogGenerator.App"
              xmlns:local="using:QrCatalogGenerator"
+             x:Class="QrCatalogGenerator.App"
              RequestedThemeVariant="Default">
-             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- Main surfaces -->
+            <SolidColorBrush x:Key="AppBackgroundBrush"
+                             Color="#141519"/>
+
+            <SolidColorBrush x:Key="SurfaceBrush"
+                             Color="#1C1E23"/>
+
+            <SolidColorBrush x:Key="SurfaceAltBrush"
+                             Color="#252830"/>
+
+            <SolidColorBrush x:Key="SurfaceElevatedBrush"
+                             Color="#2B2F38"/>
+
+            <!-- Typography -->
+            <SolidColorBrush x:Key="TextPrimaryBrush"
+                             Color="#F0EFEA"/>
+
+            <SolidColorBrush x:Key="TextSecondaryBrush"
+                             Color="#A1A4AC"/>
+
+            <!-- Borders and selection -->
+            <SolidColorBrush x:Key="BorderBrush"
+                             Color="#383C45"/>
+
+            <SolidColorBrush x:Key="TableHeaderBrush"
+                             Color="#252830"/>
+
+            <SolidColorBrush x:Key="SelectionBrush"
+                             Color="#343B4B"/>
+
+            <!-- Accent -->
+            <SolidColorBrush x:Key="AccentBrush"
+                             Color="#9275A7"/>
+
+            <SolidColorBrush x:Key="AccentHoverBrush"
+                             Color="#A48AB7"/>
+
+            <SolidColorBrush x:Key="AccentPressedBrush"
+                             Color="#836797"/>
+
+            <SolidColorBrush x:Key="AccentSoftBrush"
+                             Color="#3A3442"/>
+
+            <!-- Status -->
+            <SolidColorBrush x:Key="SuccessBrush"
+                             Color="#4F9B78"/>
+
+            <SolidColorBrush x:Key="WarningBrush"
+                             Color="#C79A4B"/>
+
+            <SolidColorBrush x:Key="DangerBrush"
+                             Color="#C65F62"/>
+
+            <!-- Preview -->
+            <SolidColorBrush x:Key="PreviewBackgroundBrush"
+                             Color="#FFFFFF"/>
+
+        </ResourceDictionary>
+    </Application.Resources>
 
     <Application.DataTemplates>
         <local:ViewLocator/>
     </Application.DataTemplates>
-  
+
     <Application.Styles>
-        <FluentTheme />
+        <FluentTheme/>
     </Application.Styles>
+
 </Application>

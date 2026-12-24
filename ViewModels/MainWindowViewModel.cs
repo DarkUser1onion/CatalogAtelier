@@ -1,8 +1,12 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using Avalonia.Media.Imaging;
+
 using QrCatalogGenerator.Models;
 using QrCatalogGenerator.Services.Excel;
 using QrCatalogGenerator.Services.Qr;
+using QrCatalogGenerator.Services.Settings;
+using QrCatalogGenerator.Services.Theme;
 
 namespace QrCatalogGenerator.ViewModels;
 
@@ -12,7 +16,41 @@ public partial class MainWindowViewModel : ViewModelBase
     private readonly QrCodeService _qrCodeService;
     private readonly ExcelExportService _excelExportService;
 
+    private readonly SettingsService _settingsService;
+    private readonly ThemeService _themeService;
+    private readonly AppSettings _settings;
+
     public ObservableCollection<Product> Products { get; } = new();
+
+    public IReadOnlyList<string> ThemeOptions { get; } =
+    [
+        "Editorial", "Carbon", "Swiss", "Glass"
+    ];
+
+    public IReadOnlyList<string> AccentOptions { get; } =
+    [
+        "Olive", "Cobalt", "Terracotta", "Plum", "Amber"
+    ];
+
+    public IReadOnlyList<string> DensityOptions { get; } =
+    [
+        "Compact", "Comfortable", "Spacious"
+    ];
+
+    public IReadOnlyList<string> WindowEffectOptions { get; } =
+    [
+        "Opaque", "Acrylic", "Transparent"
+    ];
+
+    public IReadOnlyList<string> ScaleOptions { get; } =
+    [
+        "90%", "100%", "110%", "125%"
+    ];
+
+    public IReadOnlyList<int> QrPixelOptions { get; } =
+    [
+        4, 6, 8, 10, 12, 16
+    ];
 
     private Product? _selectedProduct;
 
@@ -34,7 +72,8 @@ public partial class MainWindowViewModel : ViewModelBase
         private set => SetProperty(ref _previewImage, value);
     }
 
-    private string _previewPayload = "Выберите товар для просмотра QR-кода.";
+    private string _previewPayload =
+        "Выберите товар для просмотра QR-кода.";
 
     public string PreviewPayload
     {
@@ -42,7 +81,8 @@ public partial class MainWindowViewModel : ViewModelBase
         private set => SetProperty(ref _previewPayload, value);
     }
 
-    private string _statusMessage = "Загрузите Excel-файл для начала работы.";
+    private string _statusMessage =
+        "Загрузите Excel-файл для начала работы.";
 
     public string StatusMessage
     {
@@ -93,19 +133,217 @@ public partial class MainWindowViewModel : ViewModelBase
 
     public bool CanExport => !IsBusy && Products.Count > 0;
 
-    public MainWindowViewModel()
+    private int _selectedQrPixelsPerModule = 8;
+
+    public int SelectedQrPixelsPerModule
     {
+        get => _selectedQrPixelsPerModule;
+        set
+        {
+            if (SetProperty(ref _selectedQrPixelsPerModule, value))
+            {
+                _settings.QrPixelsPerModule = value;
+
+                UpdatePreview();
+                SaveSettings();
+            }
+        }
+    }
+
+    // Appearance settings
+
+    public string SelectedTheme
+    {
+        get => _settings.Theme;
+        set
+        {
+            if (_settings.Theme == value)
+                return;
+
+            _settings.Theme = value;
+            OnPropertyChanged();
+
+            ApplyAndSaveSettings();
+        }
+    }
+
+    public string SelectedAccentColor
+    {
+        get => _settings.AccentColor;
+        set
+        {
+            if (_settings.AccentColor == value)
+                return;
+
+            _settings.AccentColor = value;
+            OnPropertyChanged();
+
+            ApplyAndSaveSettings();
+        }
+    }
+
+    public string SelectedDensity
+    {
+        get => _settings.UiDensity;
+        set
+        {
+            if (_settings.UiDensity == value)
+                return;
+
+            _settings.UiDensity = value;
+            OnPropertyChanged();
+
+            SaveSettings();
+        }
+    }
+
+    public string SelectedWindowEffect
+    {
+        get => _settings.WindowEffect;
+        set
+        {
+            if (_settings.WindowEffect == value)
+                return;
+
+            _settings.WindowEffect = value;
+            OnPropertyChanged();
+
+            SaveSettings();
+        }
+    }
+
+    public double SurfaceOpacity
+    {
+        get => _settings.SurfaceOpacity;
+        set
+        {
+            var normalized = Math.Clamp(value, 0.65, 1.0);
+
+            if (Math.Abs(_settings.SurfaceOpacity - normalized) < 0.001)
+                return;
+
+            _settings.SurfaceOpacity = normalized;
+            OnPropertyChanged();
+
+            ApplyAndSaveSettings();
+        }
+    }
+
+    public string SelectedScale
+    {
+        get => $"{_settings.UiScale * 100:0}%";
+        set
+        {
+            if (!double.TryParse(
+                value.TrimEnd('%'),
+                NumberStyles.Number,
+                CultureInfo.InvariantCulture,
+                out var scale))
+                return;
+
+            _settings.UiScale = scale / 100.0;
+            OnPropertyChanged();
+
+            SaveSettings();
+        }
+    }
+
+    public bool EnableBlur
+    {
+        get => _settings.EnableBlur;
+        set
+        {
+            if (_settings.EnableBlur == value)
+                return;
+
+            _settings.EnableBlur = value;
+            OnPropertyChanged();
+
+            SaveSettings();
+        }
+    }
+
+    public bool EnableAnimations
+    {
+        get => _settings.EnableAnimations;
+        set
+        {
+            if (_settings.EnableAnimations == value)
+                return;
+
+            _settings.EnableAnimations = value;
+            OnPropertyChanged();
+
+            SaveSettings();
+        }
+    }
+
+    public bool RoundedCorners
+    {
+        get => _settings.RoundedCorners;
+        set
+        {
+            if (_settings.RoundedCorners == value)
+                return;
+
+            _settings.RoundedCorners = value;
+            OnPropertyChanged();
+
+            SaveSettings();
+        }
+    }
+
+    public bool ShowSidebar
+    {
+        get => _settings.ShowSidebar;
+        set
+        {
+            if (_settings.ShowSidebar == value)
+                return;
+
+            _settings.ShowSidebar = value;
+            OnPropertyChanged();
+
+            SaveSettings();
+        }
+    }
+
+    // Constructors
+
+    public MainWindowViewModel()
+        : this(
+            new SettingsService(),
+            new ThemeService(),
+            new AppSettings())
+    {
+    }
+
+    public MainWindowViewModel(
+        SettingsService settingsService,
+        ThemeService themeService,
+        AppSettings settings)
+    {
+        _settingsService = settingsService
+            ?? throw new ArgumentNullException(nameof(settingsService));
+
+        _themeService = themeService
+            ?? throw new ArgumentNullException(nameof(themeService));
+
+        _settings = settings
+            ?? throw new ArgumentNullException(nameof(settings));
+
         _excelImportService = new ExcelImportService();
 
         _qrCodeService = new QrCodeService();
 
         _excelExportService = new ExcelExportService(
             _qrCodeService);
+
+        _selectedQrPixelsPerModule = _settings.QrPixelsPerModule;
     }
 
-    /// <summary>
-    /// Imports products from an Excel workbook.
-    /// </summary>
+    // Excel import
+
     public async Task ImportAsync(string filePath)
     {
         if (IsBusy)
@@ -126,6 +364,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
             ImportedCount = result.ImportedRows;
             SkippedCount = result.SkippedRows;
+
             SourceFileName = Path.GetFileName(filePath);
 
             OnPropertyChanged(nameof(CanExport));
@@ -137,9 +376,7 @@ public partial class MainWindowViewModel : ViewModelBase
                 $"Пропущено: {SkippedCount}.";
 
             if (ImportedCount == 0)
-            {
                 StatusMessage += " Нет товаров для генерации QR-кодов.";
-            }
         }
         catch (Exception exception)
         {
@@ -151,9 +388,8 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
-    /// <summary>
-    /// Exports the imported products with QR images.
-    /// </summary>
+    // Excel export
+
     public async Task ExportAsync(string outputPath)
     {
         if (IsBusy || Products.Count == 0)
@@ -165,16 +401,17 @@ public partial class MainWindowViewModel : ViewModelBase
             StatusMessage = "Создаём Excel с QR-кодами...";
 
             var productsSnapshot = Products.ToList();
+            var qrSize = SelectedQrPixelsPerModule;
 
             var result = await Task.Run(
                 () => _excelExportService.Export(
                     productsSnapshot,
-                    outputPath));
+                    outputPath,
+                    qrSize));
 
             StatusMessage =
                 $"Экспорт завершён! Создано QR-кодов: " +
-                $"{result.GeneratedQrCodes}. " +
-                $"Файл: {result.FilePath}";
+                $"{result.GeneratedQrCodes}. Файл: {result.FilePath}";
         }
         catch (Exception exception)
         {
@@ -185,6 +422,8 @@ public partial class MainWindowViewModel : ViewModelBase
             IsBusy = false;
         }
     }
+
+    // QR preview
 
     private void UpdatePreview()
     {
@@ -203,7 +442,8 @@ public partial class MainWindowViewModel : ViewModelBase
                 SelectedProduct);
 
             var imageBytes = _qrCodeService.GeneratePng(
-                SelectedProduct);
+                SelectedProduct,
+                SelectedQrPixelsPerModule);
 
             using var stream = new MemoryStream(imageBytes);
 
@@ -214,6 +454,35 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             PreviewPayload =
                 $"Не удалось создать QR-код: {exception.Message}";
+        }
+    }
+
+    // Settings persistence
+
+    private void ApplyAndSaveSettings()
+    {
+        try
+        {
+            _themeService.Apply(_settings);
+            _settingsService.Save(_settings);
+        }
+        catch (Exception exception)
+        {
+            StatusMessage =
+                $"Не удалось применить настройки: {exception.Message}";
+        }
+    }
+
+    private void SaveSettings()
+    {
+        try
+        {
+            _settingsService.Save(_settings);
+        }
+        catch (Exception exception)
+        {
+            StatusMessage =
+                $"Не удалось сохранить настройки: {exception.Message}";
         }
     }
 }

@@ -26,7 +26,8 @@ public sealed class ExcelExportService
     /// </summary>
     public ExcelExportResult Export(
         IReadOnlyList<Product> products,
-        string outputPath)
+        string outputPath,
+        int pixelsPerModule = 8)
     {
         ArgumentNullException.ThrowIfNull(products);
 
@@ -76,7 +77,12 @@ public sealed class ExcelExportService
 
             WriteProduct(worksheet, row, product);
 
-            AddQrCode(worksheet, row, product, index);
+            AddQrCode(
+                worksheet,
+                row,
+                product,
+                index,
+                pixelsPerModule);
         }
 
         ApplyFormatting(worksheet, products.Count);
@@ -117,13 +123,14 @@ public sealed class ExcelExportService
         worksheet.Cell(row, 4).Value = product.Gender;
     }
 
-    private void AddQrCode(
-        IXLWorksheet worksheet,
-        int row,
-        Product product,
-        int index)
+	private void AddQrCode(
+    	IXLWorksheet worksheet,
+ 		int row,
+    	Product product,
+    	int index,
+    	int pixelsPerModule)
     {
-        var imageBytes = _qrCodeService.GeneratePng(product);
+        var imageBytes = _qrCodeService.GeneratePng(product,pixelsPerModule);
 
         using var imageStream = new MemoryStream(imageBytes);
 
