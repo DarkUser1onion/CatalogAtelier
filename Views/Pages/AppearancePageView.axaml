@@ -231,6 +231,26 @@
 
                     </Grid>
 
+                    <Grid ColumnDefinitions="*,220"
+                          ColumnSpacing="15">
+
+                        <StackPanel Spacing="5">
+
+                            <TextBlock Text="Акцентный цвет"
+                                       Classes="body"/>
+
+                            <TextBlock Text="Цвет выделения и основных элементов интерфейса."
+                                       Classes="caption"
+                                       TextWrapping="Wrap"/>
+
+                        </StackPanel>
+
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding AccentOptions}"
+                                  SelectedItem="{Binding SelectedAccentColor}"/>
+
+                    </Grid>
+
                 </StackPanel>
 
             </Border>
