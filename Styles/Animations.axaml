@@ -1,31 +1,35 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Style Selector="Border.animated">
+    <!-- BUTTON ANIMATIONS -->
+
+    <Style Selector="Button">
         <Setter Property="Transitions">
             <Transitions>
-                <BrushTransition
-                    Property="Background"
-                    Duration="0:0:0.16"/>
-
-                <BrushTransition
-                    Property="BorderBrush"
-                    Duration="0:0:0.16"/>
-
                 <DoubleTransition
                     Property="Opacity"
-                    Duration="0:0:0.16"/>
+                    Duration="0:0:0.14"/>
             </Transitions>
         </Setter>
     </Style>
 
-    <Style Selector="Button.animated">
+    <!-- BORDER ANIMATIONS -->
+
+    <Style Selector="Border.animated">
         <Setter Property="Transitions">
             <Transitions>
-                <BrushTransition
-                    Property="Background"
-                    Duration="0:0:0.14"/>
+                <DoubleTransition
+                    Property="Opacity"
+                    Duration="0:0:0.18"/>
+            </Transitions>
+        </Setter>
+    </Style>
 
+    <!-- LIST ANIMATIONS -->
+
+    <Style Selector="ListBoxItem">
+        <Setter Property="Transitions">
+            <Transitions>
                 <DoubleTransition
                     Property="Opacity"
                     Duration="0:0:0.14"/>

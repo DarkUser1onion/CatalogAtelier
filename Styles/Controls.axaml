@@ -59,6 +59,7 @@
     <Style Selector="Button:pointerover">
         <Setter Property="Background"
                 Value="{DynamicResource SurfaceElevatedBrush}"/>
+		<Setter Property="Opacity" Value="0.94"/>
     </Style>
 
     <Style Selector="Button:pressed">
@@ -164,6 +165,7 @@
     <Style Selector="ListBoxItem:pointerover">
         <Setter Property="Background"
                 Value="{DynamicResource SurfaceAltBrush}"/>
+		<Setter Property="Opacity" Value="0.96"/>
     </Style>
 
     <Style Selector="ListBoxItem:selected">
