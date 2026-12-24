@@ -53,7 +53,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     public IReadOnlyList<int> QrPixelOptions { get; } =
     [
-        4, 6, 8, 10, 12, 16
+        4, 6, 8, 10, 12, 16, 20
     ];
 
     private Product? _selectedProduct;
