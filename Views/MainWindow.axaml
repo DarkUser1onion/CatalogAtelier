@@ -330,12 +330,19 @@
 
             <!-- PAGE HOST -->
 
-            <Border Grid.Row="1"
-                    Background="Transparent">
+			<Border Grid.Row="1"
+			        Background="Transparent">
 
-                <ContentControl Content="{Binding CurrentPageViewModel}"/>
+			    <TransitioningContentControl
+			        Content="{Binding CurrentPageViewModel}">
 
-            </Border>
+			        <TransitioningContentControl.PageTransition>
+			            <CrossFade Duration="0:0:0.22"/>
+			        </TransitioningContentControl.PageTransition>
+
+			    </TransitioningContentControl>
+
+			</Border>
 
             <!-- STATUS BAR -->
 
@@ -347,21 +354,60 @@
                     BorderThickness="1"
                     CornerRadius="7">
 
-                <Grid ColumnDefinitions="*,Auto">
+				<Grid ColumnDefinitions="Auto,*,Auto"
+				      RowDefinitions="Auto,Auto"
+				      ColumnSpacing="10"
+				      RowSpacing="7">
 
-                    <TextBlock Text="{Binding StatusMessage}"
-                               FontSize="11"
-                               Foreground="{DynamicResource TextSecondaryBrush}"
-                               VerticalAlignment="Center"
-                               TextWrapping="Wrap"/>
+				    <!-- SUCCESS -->
 
-                    <TextBlock Grid.Column="1"
-                               Text="ATELIER / LOCAL"
-                               FontSize="9"
-                               Foreground="{DynamicResource AccentBrush}"
-                               VerticalAlignment="Center"/>
+				    <Border Width="8"
+				            Height="8"
+				            CornerRadius="4"
+				            Background="#35B879"
+				            IsVisible="{Binding IsStatusSuccess}"
+				            VerticalAlignment="Center"/>
 
-                </Grid>
+				    <!-- WARNING -->
+
+				    <Border Width="8"
+				            Height="8"
+				            CornerRadius="4"
+				            Background="#E5A442"
+				            IsVisible="{Binding IsStatusWarning}"
+				            VerticalAlignment="Center"/>
+
+				    <!-- ERROR -->
+
+				    <Border Width="8"
+				            Height="8"
+				            CornerRadius="4"
+				            Background="#E05252"
+				            IsVisible="{Binding IsStatusError}"
+				            VerticalAlignment="Center"/>
+
+				    <TextBlock Grid.Column="1"
+				               Text="{Binding StatusMessage}"
+				               FontSize="11"
+				               Foreground="{DynamicResource TextSecondaryBrush}"
+				               VerticalAlignment="Center"
+				               TextWrapping="Wrap"/>
+
+				    <TextBlock Grid.Column="2"
+				               Text="ATELIER / LOCAL"
+				               FontSize="9"
+				               Foreground="{DynamicResource AccentBrush}"
+				               VerticalAlignment="Center"/>
+
+				    <!-- LOADING -->
+
+				    <ProgressBar Grid.Row="1"
+				                 Grid.ColumnSpan="3"
+				                 Height="4"
+				                 IsIndeterminate="True"
+				                 IsVisible="{Binding IsBusy}"/>
+
+				</Grid>
 
             </Border>
 
