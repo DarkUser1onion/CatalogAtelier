@@ -11,61 +11,82 @@ public partial class CatalogPageView : UserControl
         Wide
     }
 
+    private const double CompactThreshold = 1130;
+    private const double WideThreshold = 1170;
+
     private LayoutMode? _currentMode;
+    private WindowBase? _hostWindow;
 
     public CatalogPageView()
     {
         InitializeComponent();
 
-        SizeChanged += (_, e) =>
-        {
-            UpdateLayoutMode(e.NewSize.Width, e.NewSize.Height);
-        };
-
-        AttachedToVisualTree += (_, _) =>
-        {
-            UpdateLayoutMode(Bounds.Width, Bounds.Height);
-        };
+        Loaded += (_, _) => AttachToWindow();
+        Unloaded += (_, _) => DetachFromWindow();
     }
 
-    private void OnSizeChanged(
-        object? sender,
-        SizeChangedEventArgs e)
+    private void AttachToWindow()
     {
-        UpdateLayoutMode(
-            e.NewSize.Width,
-            e.NewSize.Height);
-    }
-
-    private void UpdateLayoutMode(
-        double width,
-        double height)
-    {
-        if (width <= 0 || height <= 0)
+        if (_hostWindow is not null)
             return;
 
-        var mode = width < 900
-            ? LayoutMode.Compact
-            : LayoutMode.Wide;
+        _hostWindow = TopLevel.GetTopLevel(this) as WindowBase;
 
-        if (_currentMode != mode)
+        if (_hostWindow is null)
+            return;
+
+        _hostWindow.Resized += OnHostWindowResized;
+
+        UpdateLayoutMode(_hostWindow.ClientSize.Width);
+    }
+
+    private void DetachFromWindow()
+    {
+        if (_hostWindow is null)
+            return;
+
+        _hostWindow.Resized -= OnHostWindowResized;
+        _hostWindow = null;
+    }
+
+    private void OnHostWindowResized(
+        object? sender,
+        WindowResizedEventArgs e)
+    {
+        UpdateLayoutMode(e.ClientSize.Width);
+    }
+
+    private void UpdateLayoutMode(double width)
+    {
+        if (width <= 0)
+            return;
+
+        LayoutMode mode;
+
+        if (_currentMode is null)
         {
-            _currentMode = mode;
-            ApplyLayout(mode);
+            mode = width < 1150
+                ? LayoutMode.Compact
+                : LayoutMode.Wide;
         }
-
-        if (mode == LayoutMode.Compact)
+        else if (_currentMode == LayoutMode.Wide)
         {
-            WorkspaceGrid.Height = 1050;
-            CatalogPanel.Height = 430;
-            InspectorPanel.Height = 590;
+            mode = width <= CompactThreshold
+                ? LayoutMode.Compact
+                : LayoutMode.Wide;
         }
         else
         {
-            WorkspaceGrid.Height = double.NaN;
-            CatalogPanel.Height = double.NaN;
-            InspectorPanel.Height = double.NaN;
+            mode = width >= WideThreshold
+                ? LayoutMode.Wide
+                : LayoutMode.Compact;
         }
+
+        if (_currentMode == mode)
+            return;
+
+        _currentMode = mode;
+        ApplyLayout(mode);
     }
 
     private void ApplyLayout(LayoutMode mode)
@@ -92,6 +113,10 @@ public partial class CatalogPageView : UserControl
 
             WorkspaceGrid.ColumnSpacing = 0;
             WorkspaceGrid.RowSpacing = 18;
+
+            WorkspaceGrid.Height = 1050;
+            CatalogPanel.Height = 430;
+            InspectorPanel.Height = 590;
         }
         else
         {
@@ -113,6 +138,10 @@ public partial class CatalogPageView : UserControl
 
             WorkspaceGrid.ColumnSpacing = 18;
             WorkspaceGrid.RowSpacing = 0;
+
+            WorkspaceGrid.Height = double.NaN;
+            CatalogPanel.Height = double.NaN;
+            InspectorPanel.Height = double.NaN;
         }
     }
 }

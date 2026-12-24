@@ -3,8 +3,7 @@
              xmlns:vm="using:QrCatalogGenerator.ViewModels"
              xmlns:models="using:QrCatalogGenerator.Models"
              x:Class="QrCatalogGenerator.Views.Pages.CatalogPageView"
-             x:DataType="vm:MainWindowViewModel"
-             SizeChanged="OnSizeChanged">
+             x:DataType="vm:MainWindowViewModel">
 
     <Grid>
 
@@ -22,6 +21,8 @@
 
                 <Grid RowDefinitions="Auto,Auto,*">
 
+                    <!-- HEADER -->
+
                     <Grid ColumnDefinitions="*,Auto">
 
                         <StackPanel Spacing="5">
@@ -30,8 +31,7 @@
                                        Classes="overline"/>
 
                             <TextBlock Text="Товары"
-                                       Classes="section-title"
-                                       />
+                                       Classes="section-title"/>
 
                             <TextBlock Text="Импортированные позиции исходного файла"
                                        Classes="caption"/>
@@ -56,6 +56,8 @@
 
                     </Grid>
 
+                    <!-- TABLE HEADER -->
+
                     <Border Grid.Row="1"
                             Background="{DynamicResource TableHeaderBrush}"
                             CornerRadius="6"
@@ -64,7 +66,8 @@
 
                         <Grid ColumnDefinitions="42,1.25*,2*,48">
 
-                            <TextBlock Text="№" Classes="overline"/>
+                            <TextBlock Text="№"
+                                       Classes="overline"/>
 
                             <TextBlock Grid.Column="1"
                                        Text="Бренд"
@@ -83,66 +86,103 @@
 
                     </Border>
 
-                    <ListBox Grid.Row="2"
-                             ItemsSource="{Binding Products}"
-                             SelectedItem="{Binding SelectedProduct}"
-                             Background="Transparent"
-                             BorderThickness="0"
-                             ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <!-- TABLE AND EMPTY STATE -->
 
-                        <ListBox.ItemTemplate>
+                    <Grid Grid.Row="2">
 
-                            <DataTemplate x:DataType="models:Product">
+                        <ListBox ItemsSource="{Binding Products}"
+                                 SelectedItem="{Binding SelectedProduct}"
+                                 Background="Transparent"
+                                 BorderThickness="0"
+                                 ScrollViewer.VerticalScrollBarVisibility="Auto">
 
-                                <Border Padding="12,14"
-                                        BorderBrush="{DynamicResource BorderBrush}"
-                                        BorderThickness="0,0,0,1">
+                            <ListBox.ItemTemplate>
 
-                                    <Grid ColumnDefinitions="42,1.25*,2*,48">
+                                <DataTemplate x:DataType="models:Product">
 
-                                        <TextBlock Text="{Binding Number}"
-                                                   FontSize="12"
-                                                   Foreground="{DynamicResource TextSecondaryBrush}"
-                                                   VerticalAlignment="Center"/>
+                                    <Border Padding="12,14"
+                                            BorderBrush="{DynamicResource BorderBrush}"
+                                            BorderThickness="0,0,0,1">
 
-                                        <TextBlock Grid.Column="1"
-                                                   Text="{Binding Brand}"
-                                                   FontSize="12"
-                                                   FontWeight="SemiBold"
-                                                   Foreground="{DynamicResource TextPrimaryBrush}"
-                                                   VerticalAlignment="Center"
-                                                   TextWrapping="Wrap"/>
+                                        <Grid ColumnDefinitions="42,1.25*,2*,48">
 
-                                        <TextBlock Grid.Column="2"
-                                                   Text="{Binding Name}"
-                                                   FontSize="12"
-                                                   Foreground="{DynamicResource TextPrimaryBrush}"
-                                                   VerticalAlignment="Center"
-                                                   TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding Number}"
+                                                       FontSize="12"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                                       VerticalAlignment="Center"/>
 
-                                        <Border Grid.Column="3"
-                                                Background="{DynamicResource SurfaceAltBrush}"
-                                                CornerRadius="5"
-                                                Padding="6,4"
-                                                HorizontalAlignment="Center"
-                                                VerticalAlignment="Center">
+                                            <TextBlock Grid.Column="1"
+                                                       Text="{Binding Brand}"
+                                                       FontSize="12"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                                       VerticalAlignment="Center"
+                                                       TextWrapping="Wrap"/>
 
-                                            <TextBlock Text="{Binding Gender}"
-                                                       FontSize="11"
-                                                       FontWeight="Bold"
-                                                       Foreground="{DynamicResource AccentBrush}"/>
+                                            <TextBlock Grid.Column="2"
+                                                       Text="{Binding Name}"
+                                                       FontSize="12"
+                                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                                       VerticalAlignment="Center"
+                                                       TextWrapping="Wrap"/>
 
-                                        </Border>
+                                            <Border Grid.Column="3"
+                                                    Background="{DynamicResource SurfaceAltBrush}"
+                                                    CornerRadius="5"
+                                                    Padding="6,4"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center">
 
-                                    </Grid>
+                                                <TextBlock Text="{Binding Gender}"
+                                                           FontSize="11"
+                                                           FontWeight="Bold"
+                                                           Foreground="{DynamicResource AccentBrush}"/>
 
-                                </Border>
+                                            </Border>
 
-                            </DataTemplate>
+                                        </Grid>
 
-                        </ListBox.ItemTemplate>
+                                    </Border>
 
-                    </ListBox>
+                                </DataTemplate>
+
+                            </ListBox.ItemTemplate>
+
+                        </ListBox>
+
+                        <!-- EMPTY STATE -->
+
+                        <Border IsVisible="{Binding IsCatalogEmpty}"
+                                Background="{DynamicResource SurfaceAltBrush}"
+                                CornerRadius="10"
+                                Padding="24">
+
+                            <StackPanel Spacing="10"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center">
+
+                                <TextBlock Text="✦"
+                                           FontSize="32"
+                                           Foreground="{DynamicResource AccentBrush}"
+                                           HorizontalAlignment="Center"/>
+
+                                <TextBlock Text="Каталог пока пуст"
+                                           FontSize="17"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimaryBrush}"
+                                           HorizontalAlignment="Center"/>
+
+                                <TextBlock Text="Импортируй Excel-файл, чтобы увидеть товары и создать QR-коды."
+                                           Classes="caption"
+                                           TextWrapping="Wrap"
+                                           TextAlignment="Center"
+                                           MaxWidth="280"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </Grid>
 
                 </Grid>
 
@@ -161,20 +201,23 @@
 
                     <Grid RowDefinitions="Auto,*,Auto">
 
+                        <!-- INSPECTOR HEADER -->
+
                         <StackPanel Spacing="6">
 
                             <TextBlock Text="02 / INSPECTOR"
                                        Classes="overline"/>
 
                             <TextBlock Text="Предпросмотр"
-                                       Classes="section-title"
-                                       />
+                                       Classes="section-title"/>
 
                             <TextBlock Text="Индивидуальный идентификатор позиции"
                                        Classes="caption"
                                        TextWrapping="Wrap"/>
 
                         </StackPanel>
+
+                        <!-- QR IMAGE -->
 
                         <Border Grid.Row="1"
                                 Background="{DynamicResource PreviewBackgroundBrush}"
@@ -184,14 +227,69 @@
                                 BorderBrush="{DynamicResource BorderBrush}"
                                 BorderThickness="1">
 
-                            <Image Source="{Binding PreviewImage}"
-                                   Stretch="Uniform"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"
-                                   MaxWidth="250"
-                                   MaxHeight="250"/>
+						<Grid>
+
+						    <!-- QR PREVIEW -->
+
+						    <TransitioningContentControl
+						        Content="{Binding PreviewImage}"
+						        HorizontalContentAlignment="Center"
+						        VerticalContentAlignment="Center">
+
+						        <TransitioningContentControl.PageTransition>
+						            <CrossFade Duration="0:0:0.18"/>
+						        </TransitioningContentControl.PageTransition>
+
+						        <TransitioningContentControl.ContentTemplate>
+						            <DataTemplate>
+						                <Image Source="{Binding}"
+						                       Stretch="Uniform"
+						                       HorizontalAlignment="Center"
+						                       VerticalAlignment="Center"
+						                       MaxWidth="250"
+						                       MaxHeight="250"/>
+						            </DataTemplate>
+						        </TransitioningContentControl.ContentTemplate>
+
+						    </TransitioningContentControl>
+
+						    <!-- EMPTY QR STATE -->
+
+						    <Border IsVisible="{Binding IsPreviewEmpty}"
+						            Background="{DynamicResource SurfaceAltBrush}"
+						            CornerRadius="9"
+						            Padding="20">
+
+						        <StackPanel Spacing="10"
+						                    HorizontalAlignment="Center"
+						                    VerticalAlignment="Center">
+
+						            <TextBlock Text="▦"
+						                       FontSize="42"
+						                       Foreground="{DynamicResource AccentBrush}"
+						                       HorizontalAlignment="Center"/>
+
+						            <TextBlock Text="QR-предпросмотр"
+						                       FontSize="16"
+						                       FontWeight="SemiBold"
+						                       Foreground="{DynamicResource TextPrimaryBrush}"
+						                       HorizontalAlignment="Center"/>
+
+						            <TextBlock Text="Выбери товар из каталога, чтобы увидеть его QR-код."
+						                       Classes="caption"
+						                       TextAlignment="Center"
+						                       TextWrapping="Wrap"
+						                       MaxWidth="240"/>
+
+						        </StackPanel>
+
+						    </Border>
+
+						</Grid>
 
                         </Border>
+
+                        <!-- ENCODED DATA AND VERIFICATION -->
 
                         <StackPanel Grid.Row="2"
                                     Spacing="9">
@@ -220,6 +318,8 @@
                     </Grid>
 
                 </Border>
+
+                <!-- QR GENERATION SETTINGS -->
 
                 <Border Grid.Row="1"
                         Classes="panel"
@@ -281,6 +381,6 @@
 
         </Grid>
 
-	</Grid>
+    </Grid>
 
 </UserControl>

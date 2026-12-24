@@ -24,6 +24,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private readonly AppSettings _settings;
 
     public ObservableCollection<Product> Products { get; } = new();
+    public bool IsCatalogEmpty => Products.Count == 0 && !IsBusy;
 
     public IReadOnlyList<string> ThemeOptions { get; } =
     [
@@ -67,13 +68,19 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
-    private Bitmap? _previewImage;
+	private Bitmap? _previewImage;
 
-    public Bitmap? PreviewImage
-    {
-        get => _previewImage;
-        private set => SetProperty(ref _previewImage, value);
-    }
+	public Bitmap? PreviewImage
+	{
+	    get => _previewImage;
+	    private set
+	    {
+	        if (SetProperty(ref _previewImage, value))
+	            OnPropertyChanged(nameof(IsPreviewEmpty));
+	    }
+	}
+
+	public bool IsPreviewEmpty => PreviewImage is null;
 
     private string _previewPayload =
         "Выберите товар для просмотра QR-кода.";
@@ -101,8 +108,34 @@ public partial class MainWindowViewModel : ViewModelBase
     public string StatusMessage
     {
         get => _statusMessage;
-        private set => SetProperty(ref _statusMessage, value);
+        private set
+        {
+            if (SetProperty(ref _statusMessage, value))
+            {
+                OnPropertyChanged(nameof(IsStatusError));
+                OnPropertyChanged(nameof(IsStatusWarning));
+                OnPropertyChanged(nameof(IsStatusSuccess));
+            }
+        }
     }
+
+    public bool IsStatusError =>
+        StatusMessage.StartsWith("Ошибка", StringComparison.OrdinalIgnoreCase) ||
+        StatusMessage.StartsWith("Не удалось", StringComparison.OrdinalIgnoreCase) ||
+        StatusMessage.StartsWith("Файл не найден", StringComparison.OrdinalIgnoreCase) ||
+        StatusMessage.StartsWith("Нет разрешения", StringComparison.OrdinalIgnoreCase) ||
+        StatusMessage.StartsWith("Неподдерживаемый", StringComparison.OrdinalIgnoreCase) ||
+        StatusMessage.StartsWith("Некорректная структура", StringComparison.OrdinalIgnoreCase);
+
+    public bool IsStatusWarning =>
+        StatusMessage.StartsWith("Импорт завершён", StringComparison.OrdinalIgnoreCase)
+        && SkippedCount > 0;
+
+    public bool IsStatusSuccess =>
+        !IsStatusError &&
+        !IsStatusWarning &&
+        (StatusMessage.StartsWith("Импорт завершён", StringComparison.OrdinalIgnoreCase) ||
+         StatusMessage.StartsWith("Экспорт завершён", StringComparison.OrdinalIgnoreCase));
 
     private string _sourceFileName = "Файл не загружен";
 
@@ -137,8 +170,9 @@ public partial class MainWindowViewModel : ViewModelBase
         {
             if (SetProperty(ref _isBusy, value))
             {
-                OnPropertyChanged(nameof(CanImport));
-                OnPropertyChanged(nameof(CanExport));
+				OnPropertyChanged(nameof(IsCatalogEmpty));
+				OnPropertyChanged(nameof(CanImport));
+				OnPropertyChanged(nameof(CanExport));
             }
         }
     }
@@ -405,7 +439,7 @@ public partial class MainWindowViewModel : ViewModelBase
         try
         {
             IsBusy = true;
-            StatusMessage = "Импортируем товары из Excel...";
+            StatusMessage = "Импортируем каталог из Excel...";
 
             var result = await Task.Run(
                 () => _excelImportService.Import(filePath));
@@ -424,17 +458,66 @@ public partial class MainWindowViewModel : ViewModelBase
 
             SelectedProduct = Products.FirstOrDefault();
 
-            StatusMessage =
+            var summary =
                 $"Импорт завершён. Загружено: {ImportedCount}. " +
                 $"Пропущено: {SkippedCount}.";
 
             if (ImportedCount == 0)
+            {
+                summary += " Нет товаров для генерации QR-кодов.";
+            }
+
+            if (result.HasIssues)
+            {
+                var issueLines = result.Issues
+                    .Take(5)
+                    .Select(issue =>
+                        $"Строка {issue.RowNumber}: {issue.Message}")
+                    .ToList();
+
+                var remaining = result.Issues.Count - issueLines.Count;
+
+                if (remaining > 0)
+                {
+                    issueLines.Add($"И ещё ошибок: {remaining}.");
+                }
+
+                StatusMessage =
+                    summary + Environment.NewLine +
+                    string.Join(Environment.NewLine, issueLines);
+            }
+            else
+            {
+                StatusMessage = summary;
+            }
+
+            if (ImportedCount == 0)
                 StatusMessage += " Нет товаров для генерации QR-кодов.";
         }
-        catch (Exception exception)
-        {
-            StatusMessage = $"Ошибка импорта: {exception.Message}";
-        }
+		catch (Exception exception)
+		{
+		    StatusMessage = exception switch
+		    {
+		        FileNotFoundException =>
+		            "Файл не найден. Возможно, он был перемещён или удалён.",
+
+		        UnauthorizedAccessException =>
+		            "Нет разрешения на чтение этого файла.",
+
+		        NotSupportedException =>
+		            "Неподдерживаемый формат. Выбери файл .xlsx.",
+
+		        InvalidDataException =>
+		            $"Некорректная структура Excel-файла: {exception.Message}",
+
+		        IOException =>
+		            $"Не удалось прочитать файл: {exception.Message}",
+
+		        _ =>
+		            "Не удалось импортировать Excel-файл. " +
+		            $"Возможно, файл повреждён. Подробности: {exception.Message}"
+		    };
+		}
         finally
         {
             IsBusy = false;
