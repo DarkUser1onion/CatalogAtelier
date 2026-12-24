@@ -6,9 +6,7 @@
              x:DataType="vm:MainWindowViewModel"
              SizeChanged="OnSizeChanged">
 
-    <ScrollViewer x:Name="PageScrollViewer"
-                  VerticalScrollBarVisibility="Auto"
-                  HorizontalScrollBarVisibility="Disabled">
+    <Grid>
 
         <Grid x:Name="WorkspaceGrid"
               ColumnDefinitions="1.85*,1*"
@@ -279,6 +277,6 @@
 
         </Grid>
 
-    </ScrollViewer>
+	</Grid>
 
 </UserControl>
