@@ -1,0 +1,84 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:QrCatalogGenerator.ViewModels.Pages"
+             x:Class="QrCatalogGenerator.Views.Pages.QrSettingsPageView"
+             x:DataType="vm:QrSettingsPageViewModel">
+
+    <StackPanel Margin="4"
+                Spacing="22"
+                MaxWidth="850">
+
+        <StackPanel Spacing="7">
+
+            <TextBlock Text="02 / QR CONFIGURATION"
+                       Classes="overline"/>
+
+            <TextBlock Text="QR Editor"
+                       Classes="page-title"/>
+
+            <TextBlock Text="Настройки генерации и качества QR-изображений."
+                       Classes="body"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       TextWrapping="Wrap"/>
+
+        </StackPanel>
+
+        <Border Classes="panel"
+                Padding="22">
+
+            <StackPanel Spacing="18">
+
+                <StackPanel Spacing="5">
+
+                    <TextBlock Text="Размер изображения"
+                               Classes="section-title"/>
+
+                    <TextBlock Text="Размер определяет количество пикселей на один модуль QR."
+                               Classes="caption"
+                               TextWrapping="Wrap"/>
+
+                </StackPanel>
+
+                <Grid ColumnDefinitions="*,220"
+                      ColumnSpacing="15">
+
+                    <TextBlock Text="Pixels per module"
+                               Classes="body"
+                               VerticalAlignment="Center"/>
+
+                    <ComboBox Grid.Column="1"
+                              ItemsSource="{Binding PixelOptions}"
+                              SelectedItem="{Binding PixelsPerModule}"/>
+
+                </Grid>
+
+                <TextBlock Text="{Binding SizeDescription}"
+                           Classes="caption"/>
+
+                <Border Height="1"
+                        Background="{DynamicResource BorderBrush}"/>
+
+                <StackPanel Spacing="5">
+
+                    <TextBlock Text="Коррекция ошибок"
+                               Classes="body"
+                               FontWeight="SemiBold"/>
+
+                    <TextBlock Text="{Binding ErrorCorrection}"
+                               FontSize="22"
+                               FontWeight="Bold"
+                               Foreground="{DynamicResource AccentBrush}"/>
+
+                    <TextBlock Text="Текущий уровень коррекции генератора. Расширенную настройку уровней добавим отдельным этапом вместе с тестами сканирования."
+                               Classes="caption"
+                               TextWrapping="Wrap"/>
+
+                </StackPanel>
+
+            </StackPanel>
+
+        </Border>
+
+    </StackPanel>
+
+</UserControl>

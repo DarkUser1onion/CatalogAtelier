@@ -1,0 +1,569 @@
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:QrCatalogGenerator.ViewModels.Pages"
+             x:Class="QrCatalogGenerator.Views.Pages.AppearancePageView"
+             x:DataType="vm:AppearancePageViewModel">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+
+        <StackPanel Spacing="24"
+                    MaxWidth="1000"
+                    HorizontalAlignment="Stretch">
+
+            <!-- HEADER -->
+
+            <StackPanel Spacing="7">
+
+                <TextBlock Text="01 / PERSONALIZATION"
+                           Classes="overline"/>
+
+                <TextBlock Text="Appearance Studio"
+                           Classes="page-title"/>
+
+                <TextBlock Text="Создай собственное оформление Catalog Atelier."
+                           Classes="body"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           TextWrapping="Wrap"/>
+
+            </StackPanel>
+
+            <!-- 01. THEME SELECTION -->
+
+            <Border Classes="panel"
+                    Padding="22">
+
+                <StackPanel Spacing="18">
+
+                    <StackPanel Spacing="5">
+
+                        <TextBlock Text="01 — ВИЗУАЛЬНАЯ СИСТЕМА"
+                                   Classes="overline"/>
+
+                        <TextBlock Text="Выбери тему"
+                                   Classes="section-title"/>
+
+                        <TextBlock Text="{Binding ThemeDescription}"
+                                   Classes="caption"
+                                   TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,*"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="12"
+                          RowSpacing="12">
+
+                        <Border Grid.Row="0"
+                                Grid.Column="0"
+                                Background="#F1EEE6"
+                                BorderBrush="#D8D2C6"
+                                BorderThickness="1"
+                                CornerRadius="9"
+                                Padding="14">
+
+                            <StackPanel Spacing="10">
+
+                                <TextBlock Text="EDITORIAL"
+                                           Foreground="#25251F"
+                                           FontWeight="Bold"
+                                           FontSize="11"/>
+
+                                <StackPanel Spacing="5">
+
+                                    <Border Background="#687D59"
+                                            Height="5"
+                                            CornerRadius="3"/>
+
+                                    <Border Background="#FFFFFF"
+                                            Height="22"
+                                            CornerRadius="3"/>
+
+                                    <Border Background="#E9E4D9"
+                                            Height="12"
+                                            CornerRadius="3"/>
+
+                                </StackPanel>
+
+                                <TextBlock Text="Warm / Natural / Editorial"
+                                           FontSize="10"
+                                           Foreground="#77766D"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <Border Grid.Row="0"
+                                Grid.Column="1"
+                                Background="#141519"
+                                BorderBrush="#383C45"
+                                BorderThickness="1"
+                                CornerRadius="9"
+                                Padding="14">
+
+                            <StackPanel Spacing="10">
+
+                                <TextBlock Text="CARBON"
+                                           Foreground="#F0EFEA"
+                                           FontWeight="Bold"
+                                           FontSize="11"/>
+
+                                <StackPanel Spacing="5">
+
+                                    <Border Background="#9275A7"
+                                            Height="5"
+                                            CornerRadius="3"/>
+
+                                    <Border Background="#2B2F38"
+                                            Height="22"
+                                            CornerRadius="3"/>
+
+                                    <Border Background="#252830"
+                                            Height="12"
+                                            CornerRadius="3"/>
+
+                                </StackPanel>
+
+                                <TextBlock Text="Dark / Restrained / Contrast"
+                                           FontSize="10"
+                                           Foreground="#A1A4AC"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <Border Grid.Row="1"
+                                Grid.Column="0"
+                                Background="#F4F4F1"
+                                BorderBrush="#D8DBDF"
+                                BorderThickness="1"
+                                CornerRadius="9"
+                                Padding="14">
+
+                            <StackPanel Spacing="10">
+
+                                <TextBlock Text="SWISS"
+                                           Foreground="#181A20"
+                                           FontWeight="Bold"
+                                           FontSize="11"/>
+
+                                <StackPanel Spacing="5">
+
+                                    <Border Background="#4566B0"
+                                            Height="5"
+                                            CornerRadius="3"/>
+
+                                    <Border Background="#FFFFFF"
+                                            Height="22"
+                                            CornerRadius="3"/>
+
+                                    <Border Background="#ECEDEA"
+                                            Height="12"
+                                            CornerRadius="3"/>
+
+                                </StackPanel>
+
+                                <TextBlock Text="Grid / Precision / Clarity"
+                                           FontSize="10"
+                                           Foreground="#747982"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <Border Grid.Row="1"
+                                Grid.Column="1"
+                                Background="#202B3B"
+                                BorderBrush="#42516A"
+                                BorderThickness="1"
+                                CornerRadius="9"
+                                Padding="14">
+
+                            <StackPanel Spacing="10">
+
+                                <TextBlock Text="GLASS"
+                                           Foreground="#F1F5F9"
+                                           FontWeight="Bold"
+                                           FontSize="11"/>
+
+                                <StackPanel Spacing="5">
+
+                                    <Border Background="#5275C7"
+                                            Height="5"
+                                            CornerRadius="3"/>
+
+                                    <Border Background="#33435A"
+                                            Height="22"
+                                            CornerRadius="3"/>
+
+                                    <Border Background="#28364A"
+                                            Height="12"
+                                            CornerRadius="3"/>
+
+                                </StackPanel>
+
+                                <TextBlock Text="Layered / Cool / Translucent"
+                                           FontSize="10"
+                                           Foreground="#A7B3C5"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,220"
+                          ColumnSpacing="15">
+
+                        <StackPanel Spacing="5">
+
+                            <TextBlock Text="Активная тема"
+                                       Classes="body"/>
+
+                            <TextBlock Text="Изменения применяются сразу."
+                                       Classes="caption"/>
+
+                        </StackPanel>
+
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding ThemeOptions}"
+                                  SelectedItem="{Binding SelectedTheme}"/>
+
+                    </Grid>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- 02. UI DENSITY -->
+
+            <Border Classes="panel"
+                    Padding="22">
+
+                <StackPanel Spacing="16">
+
+                    <StackPanel Spacing="5">
+
+                        <TextBlock Text="02 — INTERFACE SPACING"
+                                   Classes="overline"/>
+
+                        <TextBlock Text="Плотность интерфейса"
+                                   Classes="section-title"/>
+
+                        <TextBlock Text="Настрой расстояния и размеры элементов управления."
+                                   Classes="caption"
+                                   TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,220"
+                          ColumnSpacing="15">
+
+                        <StackPanel Spacing="5">
+
+                            <TextBlock Text="Режим плотности"
+                                       Classes="body"/>
+
+                            <TextBlock Text="Настройка применяется автоматически."
+                                       Classes="caption"/>
+
+                        </StackPanel>
+
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding UiDensityOptions}"
+                                  SelectedItem="{Binding SelectedUiDensity}"/>
+
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*,*"
+                          ColumnSpacing="10">
+
+                        <Border Background="{DynamicResource SurfaceAltBrush}"
+                                CornerRadius="7"
+                                Padding="12">
+
+                            <StackPanel Spacing="5">
+
+                                <TextBlock Text="COMPACT"
+                                           FontWeight="Bold"
+                                           FontSize="11"/>
+
+                                <TextBlock Text="Компактно"
+                                           Classes="caption"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                Background="{DynamicResource SurfaceAltBrush}"
+                                CornerRadius="7"
+                                Padding="12">
+
+                            <StackPanel Spacing="5">
+
+                                <TextBlock Text="COMFORTABLE"
+                                           FontWeight="Bold"
+                                           FontSize="11"/>
+
+                                <TextBlock Text="Стандартно"
+                                           Classes="caption"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <Border Grid.Column="2"
+                                Background="{DynamicResource SurfaceAltBrush}"
+                                CornerRadius="7"
+                                Padding="12">
+
+                            <StackPanel Spacing="5">
+
+                                <TextBlock Text="SPACIOUS"
+                                           FontWeight="Bold"
+                                           FontSize="11"/>
+
+                                <TextBlock Text="Свободно"
+                                           Classes="caption"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </Grid>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- 03. UI SCALE -->
+
+            <Border Classes="panel"
+                    Padding="22">
+
+                <StackPanel Spacing="16">
+
+                    <StackPanel Spacing="5">
+
+                        <TextBlock Text="03 — INTERFACE SCALE"
+                                   Classes="overline"/>
+
+                        <TextBlock Text="Масштаб интерфейса"
+                                   Classes="section-title"/>
+
+                        <TextBlock Text="Измени общий размер текста и элементов оформления."
+                                   Classes="caption"
+                                   TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <StackPanel Spacing="4">
+
+                            <TextBlock Text="Общий масштаб"
+                                       Classes="body"/>
+
+                            <TextBlock Text="Изменения применяются автоматически."
+                                       Classes="caption"/>
+
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding UiScale, StringFormat={}{0:P0}}"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentBrush}"/>
+
+                    </Grid>
+
+                    <Slider Minimum="0.9"
+                            Maximum="1.25"
+                            SmallChange="0.05"
+                            TickFrequency="0.05"
+                            Value="{Binding UiScale}"/>
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="12">
+
+                        <Border Background="{DynamicResource SurfaceAltBrush}"
+                                CornerRadius="7"
+                                Padding="13">
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock Text="90%"
+                                           FontWeight="Bold"/>
+
+                                <TextBlock Text="Компактный масштаб"
+                                           Classes="caption"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                Background="{DynamicResource SurfaceAltBrush}"
+                                CornerRadius="7"
+                                Padding="13">
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock Text="125%"
+                                           FontWeight="Bold"/>
+
+                                <TextBlock Text="Увеличенный масштаб"
+                                           Classes="caption"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </Grid>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- 04. WINDOW TRANSPARENCY -->
+
+            <Border Classes="panel"
+                    Padding="22">
+
+                <StackPanel Spacing="17">
+
+                    <StackPanel Spacing="5">
+
+                        <TextBlock Text="04 — WINDOW &amp; GLASS"
+                                   Classes="overline"/>
+
+                        <TextBlock Text="Прозрачность окна"
+                                   Classes="section-title"/>
+
+                        <TextBlock Text="Управляй прозрачностью всего фона приложения, а не только внутренних панелей."
+                                   Classes="caption"
+                                   TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+                    <!-- WINDOW EFFECT -->
+
+                    <Grid ColumnDefinitions="*,220"
+                          ColumnSpacing="15">
+
+                        <StackPanel Spacing="4">
+
+                            <TextBlock Text="Режим окна"
+                                       Classes="body"/>
+
+                            <TextBlock Text="Системный эффект прозрачности"
+                                       Classes="caption"/>
+
+                        </StackPanel>
+
+                        <ComboBox Grid.Column="1"
+                                  ItemsSource="{Binding WindowEffectOptions}"
+                                  SelectedItem="{Binding SelectedWindowEffect}"/>
+
+                    </Grid>
+
+                    <!-- BLUR -->
+
+                    <StackPanel Spacing="7">
+
+                        <CheckBox Content="Использовать размытие фона"
+                                  IsChecked="{Binding EnableBlur}"
+                                  IsEnabled="{Binding IsOpacityEnabled}"/>
+
+                        <TextBlock Text="Зависит от возможностей оконного композитора."
+                                   Classes="caption"
+                                   TextWrapping="Wrap"/>
+
+                    </StackPanel>
+
+                    <Border Height="1"
+                            Background="{DynamicResource BorderBrush}"/>
+
+                    <!-- OPACITY -->
+
+                    <Grid ColumnDefinitions="*,Auto">
+
+                        <StackPanel Spacing="4">
+
+                            <TextBlock Text="Непрозрачность фона"
+                                       Classes="body"/>
+
+                            <TextBlock Text="Прозрачность всего клиентского окна"
+                                       Classes="caption"/>
+
+                        </StackPanel>
+
+                        <TextBlock Grid.Column="1"
+                                   Text="{Binding SurfaceOpacity, StringFormat={}{0:P0}}"
+                                   FontSize="16"
+                                   FontWeight="Bold"
+                                   Foreground="{DynamicResource AccentBrush}"/>
+
+                    </Grid>
+
+                    <Slider Minimum="0.65"
+                            Maximum="1.0"
+                            SmallChange="0.05"
+                            TickFrequency="0.05"
+                            IsEnabled="{Binding IsOpacityEnabled}"
+                            Value="{Binding SurfaceOpacity}"/>
+
+                    <Grid ColumnDefinitions="*,*"
+                          ColumnSpacing="12">
+
+                        <Border Background="{DynamicResource SurfaceAltBrush}"
+                                CornerRadius="7"
+                                Padding="13">
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock Text="65%"
+                                           FontWeight="Bold"/>
+
+                                <TextBlock Text="Максимальная прозрачность"
+                                           Classes="caption"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <Border Grid.Column="1"
+                                Background="{DynamicResource SurfaceBrush}"
+                                CornerRadius="7"
+                                Padding="13">
+
+                            <StackPanel Spacing="4">
+
+                                <TextBlock Text="100%"
+                                           FontWeight="Bold"/>
+
+                                <TextBlock Text="Полностью непрозрачный фон"
+                                           Classes="caption"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </Grid>
+
+                </StackPanel>
+
+            </Border>
+
+            <!-- SAVE STATUS -->
+
+            <TextBlock Text="{Binding SaveStatus}"
+                       Classes="caption"
+                       Margin="3,0,0,10"/>
+
+        </StackPanel>
+
+    </ScrollViewer>
+
+</UserControl>

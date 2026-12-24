@@ -8,6 +8,9 @@ using QrCatalogGenerator.Services.Qr;
 using QrCatalogGenerator.Services.Settings;
 using QrCatalogGenerator.Services.Theme;
 
+using CommunityToolkit.Mvvm.Input;
+using QrCatalogGenerator.ViewModels.Pages;
+
 namespace QrCatalogGenerator.ViewModels;
 
 public partial class MainWindowViewModel : ViewModelBase
@@ -340,6 +343,40 @@ public partial class MainWindowViewModel : ViewModelBase
             _qrCodeService);
 
         _selectedQrPixelsPerModule = _settings.QrPixelsPerModule;
+
+        _appearancePageViewModel = new AppearancePageViewModel(
+            _settings,
+            _settingsService,
+            _themeService);
+
+        _qrSettingsPageViewModel = new QrSettingsPageViewModel(
+            _settings,
+            _settingsService,
+            size =>
+            {
+                SelectedQrPixelsPerModule = size;
+            });
+
+        _generalSettingsPageViewModel =
+            new GeneralSettingsPageViewModel(_settingsService);
+
+        // Navigation commands
+
+        NavigateToCatalogCommand =
+            new RelayCommand(NavigateToCatalog);
+
+        NavigateToAppearanceCommand =
+            new RelayCommand(NavigateToAppearance);
+
+        NavigateToQrSettingsCommand =
+            new RelayCommand(NavigateToQrSettings);
+
+        NavigateToGeneralSettingsCommand =
+            new RelayCommand(NavigateToGeneralSettings);
+
+        // Initial page
+
+        NavigateToCatalog();
     }
 
     // Excel import
@@ -472,7 +509,7 @@ public partial class MainWindowViewModel : ViewModelBase
 	            $"Ошибка генерации QR-кода:\n{exception.Message}";
 	    }
 	}
-	
+
     // Settings persistence
     private void ApplyAndSaveSettings()
     {
@@ -499,5 +536,139 @@ public partial class MainWindowViewModel : ViewModelBase
             StatusMessage =
                 $"Не удалось сохранить настройки: {exception.Message}";
         }
+    }
+
+    // Page ViewModels
+
+    private AppearancePageViewModel _appearancePageViewModel = null!;
+    private QrSettingsPageViewModel _qrSettingsPageViewModel = null!;
+    private GeneralSettingsPageViewModel _generalSettingsPageViewModel = null!;
+
+    // Navigation state
+
+    private ViewModelBase _currentPageViewModel = null!;
+
+    public ViewModelBase CurrentPageViewModel
+    {
+        get => _currentPageViewModel;
+        private set => SetProperty(
+            ref _currentPageViewModel,
+            value);
+    }
+
+    private string _currentPageTitle = "Каталог";
+
+    public string CurrentPageTitle
+    {
+        get => _currentPageTitle;
+        private set => SetProperty(ref _currentPageTitle, value);
+    }
+
+    private string _currentPageSubtitle =
+        "Управление товарами и генерация QR-кодов.";
+
+    public string CurrentPageSubtitle
+    {
+        get => _currentPageSubtitle;
+        private set => SetProperty(ref _currentPageSubtitle, value);
+    }
+
+    private bool _isCatalogPage = true;
+
+    public bool IsCatalogPage
+    {
+        get => _isCatalogPage;
+        private set => SetProperty(ref _isCatalogPage, value);
+    }
+
+    private bool _isAppearancePage;
+
+    public bool IsAppearancePage
+    {
+        get => _isAppearancePage;
+        private set => SetProperty(ref _isAppearancePage, value);
+    }
+
+    private bool _isQrSettingsPage;
+
+    public bool IsQrSettingsPage
+    {
+        get => _isQrSettingsPage;
+        private set => SetProperty(ref _isQrSettingsPage, value);
+    }
+
+    private bool _isGeneralSettingsPage;
+
+    public bool IsGeneralSettingsPage
+    {
+        get => _isGeneralSettingsPage;
+        private set => SetProperty(ref _isGeneralSettingsPage, value);
+    }
+
+    // Navigation commands
+
+    public RelayCommand NavigateToCatalogCommand { get; }
+
+    public RelayCommand NavigateToAppearanceCommand { get; }
+
+    public RelayCommand NavigateToQrSettingsCommand { get; }
+
+    public RelayCommand NavigateToGeneralSettingsCommand { get; }
+
+    private void NavigateToCatalog()
+    {
+        SelectedQrPixelsPerModule = _settings.QrPixelsPerModule;
+
+        UpdatePreview();
+
+        SetCurrentPage(
+            this,
+            "Каталог",
+            "Управление товарами и генерация QR-кодов.",
+            "Catalog");
+    }
+
+    private void NavigateToAppearance()
+    {
+        SetCurrentPage(
+            _appearancePageViewModel,
+            "Оформление",
+            "Персонализация интерфейса Catalog Atelier.",
+            "Appearance");
+    }
+
+    private void NavigateToQrSettings()
+    {
+        SetCurrentPage(
+            _qrSettingsPageViewModel,
+            "QR Editor",
+            "Параметры генерации и обработки QR-кодов.",
+            "Qr");
+    }
+
+    private void NavigateToGeneralSettings()
+    {
+        SetCurrentPage(
+            _generalSettingsPageViewModel,
+            "Настройки",
+            "Информация о приложении и конфигурации.",
+            "Settings");
+    }
+
+    private void SetCurrentPage(
+        ViewModelBase page,
+        string title,
+        string subtitle,
+        string pageKey)
+    {
+        CurrentPageViewModel = page;
+
+        CurrentPageTitle = title;
+        CurrentPageSubtitle = subtitle;
+
+        IsCatalogPage = pageKey == "Catalog";
+        IsAppearancePage = pageKey == "Appearance";
+        IsQrSettingsPage = pageKey == "Qr";
+        IsGeneralSettingsPage = pageKey == "Settings";
     }
 }

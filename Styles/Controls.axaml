@@ -1,6 +1,40 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
+	<!-- TYPOGRAPHY -->
+
+	<Style Selector="TextBlock.page-title">
+	    <Setter Property="FontSize"
+	            Value="{DynamicResource PageTitleSize}"/>
+	    <Setter Property="FontWeight"
+	            Value="Bold"/>
+	    <Setter Property="Foreground"
+	            Value="{DynamicResource TextPrimaryBrush}"/>
+	</Style>
+
+	<Style Selector="TextBlock.section-title">
+	    <Setter Property="FontSize"
+	            Value="{DynamicResource SectionTitleSize}"/>
+	    <Setter Property="FontWeight"
+	            Value="SemiBold"/>
+	    <Setter Property="Foreground"
+	            Value="{DynamicResource TextPrimaryBrush}"/>
+	</Style>
+
+	<Style Selector="TextBlock.body">
+	    <Setter Property="FontSize"
+	            Value="{DynamicResource BodyTextSize}"/>
+	    <Setter Property="Foreground"
+	            Value="{DynamicResource TextPrimaryBrush}"/>
+	</Style>
+
+	<Style Selector="TextBlock.caption">
+	    <Setter Property="FontSize"
+	            Value="{DynamicResource CaptionTextSize}"/>
+	    <Setter Property="Foreground"
+	            Value="{DynamicResource TextSecondaryBrush}"/>
+	</Style>
+
     <!-- BUTTONS -->
 
     <Style Selector="Button">
@@ -15,7 +49,8 @@
 
         <Setter Property="BorderThickness" Value="1"/>
         <Setter Property="CornerRadius" Value="8"/>
-        <Setter Property="Padding" Value="14,10"/>
+        <Setter Property="Padding"
+                Value="{DynamicResource ButtonPadding}"/>
         <Setter Property="FontSize"
                 Value="{DynamicResource BodyTextSize}"/>
     </Style>
@@ -81,7 +116,8 @@
         <Setter Property="BorderBrush"
                 Value="{DynamicResource BorderBrush}"/>
         <Setter Property="CornerRadius" Value="7"/>
-        <Setter Property="Padding" Value="10,8"/>
+        <Setter Property="Padding"
+                Value="{DynamicResource TextBoxPadding}"/>
     </Style>
 
     <Style Selector="TextBox:focus">
@@ -99,7 +135,8 @@
         <Setter Property="BorderBrush"
                 Value="{DynamicResource BorderBrush}"/>
         <Setter Property="CornerRadius" Value="7"/>
-        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="Padding"
+                Value="{DynamicResource ComboBoxPadding}"/>
     </Style>
 
     <!-- CHECK BOX -->

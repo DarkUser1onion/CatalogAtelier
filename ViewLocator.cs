@@ -9,9 +9,9 @@ namespace QrCatalogGenerator;
 
 [RequiresUnreferencedCode(
     "ViewLocator uses reflection to resolve views.")]
-public class ViewLocator : IDataTemplate
+public sealed class ViewLocator : IDataTemplate
 {
-    private const string CatalogViewName =
+    private const string CatalogView =
         "QrCatalogGenerator.Views.Pages.CatalogPageView";
 
     public Control? Build(object? param)
@@ -20,40 +20,36 @@ public class ViewLocator : IDataTemplate
             return null;
 
         var viewName = param is MainWindowViewModel
-            ? CatalogViewName
-            : param.GetType()
-                .FullName?
+            ? CatalogView
+            : param.GetType().FullName?
                 .Replace(
                     "ViewModel",
                     "View",
                     StringComparison.Ordinal);
 
         if (string.IsNullOrWhiteSpace(viewName))
-        {
-            return new TextBlock
-            {
-                Text = "Unable to resolve view."
-            };
-        }
+            return CreateError("Не удалось определить имя страницы.");
 
         var viewType = typeof(ViewLocator)
             .Assembly
             .GetType(viewName);
 
         if (viewType is null)
-        {
-            return new TextBlock
-            {
-                Text = $"View not found: {viewName}"
-            };
-        }
+            return CreateError($"Страница не найдена: {viewName}");
 
         if (Activator.CreateInstance(viewType) is Control view)
             return view;
 
+        return CreateError($"Не удалось создать страницу: {viewName}");
+    }
+
+    private static Control CreateError(string message)
+    {
         return new TextBlock
         {
-            Text = $"Unable to create view: {viewName}"
+            Text = message,
+            TextWrapping = Avalonia.Media.TextWrapping.Wrap,
+            Margin = new Avalonia.Thickness(20)
         };
     }
 

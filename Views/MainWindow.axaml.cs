@@ -12,157 +12,48 @@ public partial class MainWindow : Window
     private MainWindowViewModel ViewModel =>
         (MainWindowViewModel)DataContext!;
 
-    private enum LayoutMode
-    {
-        Compact,
-        Medium,
-        Wide
-    }
-
-    private LayoutMode? _currentLayoutMode;
-
-    private const double CompactBreakpoint = 1000;
-    private const double WideBreakpoint = 1200;
+    private bool _isCompactNavigation;
 
     public MainWindow()
     {
         InitializeComponent();
 
-        Opened += (_, _) => UpdateResponsiveLayout();
+        SizeChanged += (_, _) => UpdateNavigationLayout();
 
-        SizeChanged += (_, _) => UpdateResponsiveLayout();
+        Opened += (_, _) => UpdateNavigationLayout();
     }
 
-    private void UpdateResponsiveLayout()
+    private void UpdateNavigationLayout()
     {
         var width = Bounds.Width;
-        var height = Bounds.Height;
 
-        if (width <= 0 || height <= 0)
+        if (width <= 0)
             return;
 
-        var mode = width < CompactBreakpoint
-            ? LayoutMode.Compact
-            : width < WideBreakpoint
-                ? LayoutMode.Medium
-                : LayoutMode.Wide;
+        var compact = width < 1100;
 
-        if (_currentLayoutMode != mode)
+        if (_isCompactNavigation == compact &&
+            ShellGrid.ColumnDefinitions[0].Width.Value ==
+            (compact ? 72 : 238))
         {
-            _currentLayoutMode = mode;
-            ApplyLayoutMode(mode);
+            return;
         }
 
-        UpdateWorkspaceHeight(mode, height);
-    }
+        _isCompactNavigation = compact;
 
-    private void ApplyLayoutMode(LayoutMode mode)
-    {
-        WorkspaceGrid.ColumnDefinitions.Clear();
-        WorkspaceGrid.RowDefinitions.Clear();
+        ShellGrid.ColumnDefinitions[0].Width =
+            new GridLength(compact ? 72 : 238);
 
-        if (mode == LayoutMode.Compact)
-        {
-            // One column, two vertically stacked panels.
+        NavigationPanel.Padding = compact
+            ? new Thickness(8, 20)
+            : new Thickness(16, 22);
 
-            WorkspaceGrid.ColumnDefinitions.Add(
-                new ColumnDefinition
-                {
-                    Width = new GridLength(
-                        1,
-                        GridUnitType.Star)
-                });
+        BrandText.IsVisible = !compact;
 
-            WorkspaceGrid.RowDefinitions.Add(
-                new RowDefinition
-                {
-                    Height = GridLength.Auto
-                });
-
-            WorkspaceGrid.RowDefinitions.Add(
-                new RowDefinition
-                {
-                    Height = GridLength.Auto
-                });
-
-            Grid.SetColumn(CatalogPanel, 0);
-            Grid.SetRow(CatalogPanel, 0);
-
-            Grid.SetColumn(InspectorPanel, 0);
-            Grid.SetRow(InspectorPanel, 1);
-
-            WorkspaceGrid.ColumnSpacing = 0;
-            WorkspaceGrid.RowSpacing = 18;
-
-            CatalogPanel.Height = 420;
-            InspectorPanel.Height = 560;
-        }
-        else
-        {
-            // Two columns.
-
-            var catalogWeight =
-                mode == LayoutMode.Medium ? 1.55 : 1.85;
-
-            WorkspaceGrid.ColumnDefinitions.Add(
-                new ColumnDefinition
-                {
-                    Width = new GridLength(
-                        catalogWeight,
-                        GridUnitType.Star)
-                });
-
-            WorkspaceGrid.ColumnDefinitions.Add(
-                new ColumnDefinition
-                {
-                    Width = new GridLength(
-                        1,
-                        GridUnitType.Star)
-                });
-
-            WorkspaceGrid.RowDefinitions.Add(
-                new RowDefinition
-                {
-                    Height = new GridLength(
-                        1,
-                        GridUnitType.Star)
-                });
-
-            Grid.SetColumn(CatalogPanel, 0);
-            Grid.SetRow(CatalogPanel, 0);
-
-            Grid.SetColumn(InspectorPanel, 1);
-            Grid.SetRow(InspectorPanel, 0);
-
-            WorkspaceGrid.ColumnSpacing = 18;
-            WorkspaceGrid.RowSpacing = 0;
-
-            CatalogPanel.Height = double.NaN;
-            InspectorPanel.Height = double.NaN;
-        }
-    }
-
-    private void UpdateWorkspaceHeight(
-        LayoutMode mode,
-        double windowHeight)
-    {
-        if (mode == LayoutMode.Compact)
-        {
-            // Content height exceeds the viewport.
-            // ScrollViewer provides vertical navigation.
-            WorkspaceGrid.Height = 1000;
-        }
-        else
-        {
-            var viewportHeight = WorkspaceScrollViewer.Bounds.Height;
-
-            if (viewportHeight <= 0)
-                viewportHeight = windowHeight - 300;
-
-            WorkspaceGrid.Height = Math.Max(
-                420,
-                viewportHeight);
-        }
+        CatalogNavLabel.IsVisible = !compact;
+        AppearanceNavLabel.IsVisible = !compact;
+        QrNavLabel.IsVisible = !compact;
+        GeneralNavLabel.IsVisible = !compact;
     }
 
     private async void OnImportClick(

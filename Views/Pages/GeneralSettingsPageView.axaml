@@ -1,0 +1,108 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:QrCatalogGenerator.ViewModels.Pages"
+             x:Class="QrCatalogGenerator.Views.Pages.GeneralSettingsPageView"
+             x:DataType="vm:GeneralSettingsPageViewModel">
+
+    <StackPanel Margin="4"
+                Spacing="22"
+                MaxWidth="850">
+
+        <StackPanel Spacing="7">
+
+            <TextBlock Text="03 / APPLICATION"
+                       Classes="overline"/>
+
+            <TextBlock Text="Настройки приложения"
+                       Classes="page-title"/>
+
+            <TextBlock Text="Информация о среде выполнения и локальной конфигурации."
+                       Classes="body"
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       TextWrapping="Wrap"/>
+
+        </StackPanel>
+
+        <Border Classes="panel"
+                Padding="22">
+
+            <StackPanel Spacing="17">
+
+                <TextBlock Text="О приложении"
+                           Classes="section-title"/>
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <TextBlock Text="Продукт"
+                               Classes="body"/>
+
+                    <TextBlock Grid.Column="1"
+                               Text="QR Catalog Generator"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <TextBlock Text="Версия приложения"
+                               Classes="body"/>
+
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding ApplicationVersion}"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <TextBlock Text=".NET Runtime"
+                               Classes="body"/>
+
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding RuntimeVersion}"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <TextBlock Text="Операционная система"
+                               Classes="body"/>
+
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding Platform}"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               MaxWidth="300"
+                               TextWrapping="Wrap"/>
+
+                </Grid>
+
+            </StackPanel>
+
+        </Border>
+
+        <Border Classes="panel"
+                Padding="22">
+
+            <StackPanel Spacing="10">
+
+                <TextBlock Text="Конфигурация"
+                           Classes="section-title"/>
+
+                <TextBlock Text="Настройки пользователя сохраняются локально в JSON."
+                           Classes="caption"
+                           TextWrapping="Wrap"/>
+
+                <TextBlock Text="{Binding SettingsFilePath}"
+                           FontFamily="Monospace"
+                           FontSize="11"
+                           Foreground="{DynamicResource TextPrimaryBrush}"
+                           TextWrapping="Wrap"/>
+
+            </StackPanel>
+
+        </Border>
+
+    </StackPanel>
+
+</UserControl>

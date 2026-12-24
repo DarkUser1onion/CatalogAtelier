@@ -18,30 +18,39 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
-        if (ApplicationLifetime is
-            IClassicDesktopStyleApplicationLifetime desktop)
-        {
-            // Load persisted application preferences.
-            var settingsService = new SettingsService();
+		if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+		{
+		    var settingsService = new SettingsService();
 
-            var settings = settingsService.Load();
+		    var settings = settingsService.Load();
 
-            // Apply the selected theme before displaying the window.
-            var themeService = new ThemeService();
+		    var themeService = new ThemeService();
 
-            themeService.Apply(settings);
+		    // Apply application resources before window creation.
+		    themeService.Apply(settings);
 
-            // Create the main window and its ViewModel.
-            var viewModel = new MainWindowViewModel(
-                settingsService,
-                themeService,
-                settings);
+		    var viewModel = new MainWindowViewModel(
+		        settingsService,
+		        themeService,
+		        settings);
 
-            desktop.MainWindow = new MainWindow
-            {
-                DataContext = viewModel
-            };
-        }
+		    var mainWindow = new MainWindow
+		    {
+		        DataContext = viewModel
+		    };
+
+		    // Connect ThemeService to the real native window.
+		    themeService.AttachWindow(mainWindow, settings);
+
+		    mainWindow.Opened += (_, _) =>
+		    {
+		        Console.WriteLine(
+		            $"Actual window transparency: " +
+		            $"{themeService.GetActualTransparencyLevel()}");
+		    };
+
+		    desktop.MainWindow = mainWindow;
+		}
 
         base.OnFrameworkInitializationCompleted();
     }

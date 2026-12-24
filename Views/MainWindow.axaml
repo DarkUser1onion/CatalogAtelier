@@ -1,15 +1,16 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:QrCatalogGenerator.ViewModels"
-        xmlns:models="using:QrCatalogGenerator.Models"
         x:Class="QrCatalogGenerator.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
-        Title="QR Catalog Generator"
-        Width="1320"
+        Title="QR Catalog Generator — Atelier"
+        Width="1380"
         Height="930"
         MinWidth="820"
         MinHeight="930"
-        Background="{DynamicResource AppBackgroundBrush}">
+        Background="Transparent"
+        TransparencyLevelHint="Transparent"
+        TransparencyBackgroundFallback="#141519">
 
     <Design.DataContext>
         <vm:MainWindowViewModel/>
@@ -17,591 +18,352 @@
 
     <Window.Styles>
 
-        <!-- Editorial typography -->
+        <!-- Navigation buttons -->
 
-        <Style Selector="TextBlock.overline">
-            <Setter Property="FontSize" Value="10"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground"
-                    Value="{DynamicResource TextSecondaryBrush}"/>
-        </Style>
-
-        <Style Selector="TextBlock.page-title">
-            <Setter Property="FontSize"
-                    Value="{DynamicResource PageTitleSize}"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="Foreground"
-                    Value="{DynamicResource TextPrimaryBrush}"/>
-        </Style>
-
-        <Style Selector="TextBlock.section-title">
-            <Setter Property="FontSize"
-                    Value="{DynamicResource SectionTitleSize}"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground"
-                    Value="{DynamicResource TextPrimaryBrush}"/>
-        </Style>
-
-        <Style Selector="TextBlock.body">
-            <Setter Property="FontSize"
-                    Value="{DynamicResource BodyTextSize}"/>
-            <Setter Property="Foreground"
-                    Value="{DynamicResource TextPrimaryBrush}"/>
-        </Style>
-
-        <Style Selector="TextBlock.caption">
-            <Setter Property="FontSize"
-                    Value="{DynamicResource CaptionTextSize}"/>
-            <Setter Property="Foreground"
-                    Value="{DynamicResource TextSecondaryBrush}"/>
-        </Style>
-
-        <!-- Product list -->
-
-        <Style Selector="ListBoxItem">
+        <Style Selector="Button.nav-button">
             <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Foreground"
+                    Value="{DynamicResource TextPrimaryBrush}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="Padding" Value="10,13"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
         </Style>
 
-        <Style Selector="ListBoxItem:pointerover">
+        <Style Selector="Button.nav-button:pointerover">
             <Setter Property="Background"
                     Value="{DynamicResource SurfaceAltBrush}"/>
         </Style>
 
-        <Style Selector="ListBoxItem:selected">
-            <Setter Property="Background"
-                    Value="{DynamicResource SelectionBrush}"/>
+        <Style Selector="Button.nav-button:pressed">
+            <Setter Property="Opacity" Value="0.75"/>
         </Style>
 
-        <Style Selector="ListBoxItem:focus">
-            <Setter Property="BorderBrush"
+        <!-- Primary action -->
+
+        <Style Selector="Button.primary">
+            <Setter Property="Background"
                     Value="{DynamicResource AccentBrush}"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="Padding" Value="15,10"/>
         </Style>
 
-        <!-- Panel surfaces -->
-
-        <Style Selector="Border.panel">
+        <Style Selector="Button.primary:pointerover">
             <Setter Property="Background"
-                    Value="{DynamicResource SurfaceBrush}"/>
+                    Value="{DynamicResource AccentHoverBrush}"/>
+        </Style>
+
+        <!-- Secondary action -->
+
+        <Style Selector="Button.secondary">
+            <Setter Property="Background"
+                    Value="{DynamicResource SurfaceAltBrush}"/>
+            <Setter Property="Foreground"
+                    Value="{DynamicResource TextPrimaryBrush}"/>
             <Setter Property="BorderBrush"
                     Value="{DynamicResource BorderBrush}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="12"/>
-        </Style>
-
-        <Style Selector="Border.panel.animated">
-            <Setter Property="Transitions">
-                <Transitions>
-                    <BrushTransition
-                        Property="Background"
-                        Duration="0:0:0.16"/>
-                    <BrushTransition
-                        Property="BorderBrush"
-                        Duration="0:0:0.16"/>
-                </Transitions>
-            </Setter>
-        </Style>
-
-        <!-- Small labels -->
-
-        <Style Selector="Border.label">
-            <Setter Property="Background"
-                    Value="{DynamicResource AccentSoftBrush}"/>
-            <Setter Property="CornerRadius" Value="5"/>
-            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="Padding" Value="15,10"/>
         </Style>
 
     </Window.Styles>
 
-    <Grid RowDefinitions="Auto,Auto,*,Auto"
-          Margin="30,25,30,20">
+    <Grid x:Name="ShellGrid"
+          ColumnDefinitions="238,*"
+          Background="{DynamicResource AppBackgroundBrush}">
 
-        <!-- HEADER -->
+        <!-- SIDEBAR -->
 
-        <Grid Grid.Row="0"
-              ColumnDefinitions="*,Auto"
-              Margin="0,0,0,24">
+        <Border x:Name="NavigationPanel"
+                Grid.Column="0"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,0,1,0"
+                Padding="16,22">
 
-            <StackPanel Spacing="8">
+            <Grid RowDefinitions="Auto,Auto,*,Auto">
 
-                <StackPanel Orientation="Horizontal"
-                            Spacing="10">
+                <!-- Brand -->
 
-                    <Border Background="{DynamicResource AccentBrush}"
-                            Width="32"
-                            Height="32"
-                            CornerRadius="7">
-
-                        <TextBlock Text="Q"
-                                   FontSize="20"
-                                   FontWeight="Bold"
-                                   Foreground="#FFFFFF"
-                                   HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"/>
-
-                    </Border>
-
-                    <TextBlock Text="CATALOG ATELIER"
-                               Classes="overline"
-                               VerticalAlignment="Center"/>
-
-                    <Border Width="1"
-                            Height="13"
-                            Background="{DynamicResource BorderBrush}"
-                            VerticalAlignment="Center"/>
-
-                    <TextBlock Text="PRODUCT WORKSPACE"
-                               Classes="overline"
-                               VerticalAlignment="Center"/>
-
-                </StackPanel>
-
-                <TextBlock Text="QR Catalog Generator"
-                           Classes="page-title"
-                           FontSize="32"/>
-
-                <TextBlock Text="Управление товарным каталогом и автоматическая генерация идентификаторов."
-                           Classes="body"
-                           Foreground="{DynamicResource TextSecondaryBrush}"
-                           MaxWidth="720"
-                           TextWrapping="Wrap"/>
-
-            </StackPanel>
-
-            <StackPanel Grid.Column="1"
-                        VerticalAlignment="Center"
-                        HorizontalAlignment="Right"
-                        Spacing="7">
-
-                <TextBlock Text="WORKSPACE / 01"
-                           Classes="overline"
-                           HorizontalAlignment="Right"/>
-
-                <Border Background="{DynamicResource AccentSoftBrush}"
-                        CornerRadius="20"
-                        Padding="12,7">
+                <StackPanel Spacing="4"
+                            Margin="5,0,0,27">
 
                     <StackPanel Orientation="Horizontal"
-                                Spacing="7">
+                                Spacing="9"
+                                VerticalAlignment="Center">
 
-                        <Ellipse Width="7"
-                                 Height="7"
-                                 Fill="{DynamicResource SuccessBrush}"
-                                 VerticalAlignment="Center"/>
+                        <Border Width="34"
+                                Height="34"
+                                CornerRadius="7"
+                                Background="{DynamicResource AccentBrush}">
 
-                        <TextBlock Text="Локальный режим"
-                                   FontSize="11"
-                                   Foreground="{DynamicResource TextPrimaryBrush}"
-                                   VerticalAlignment="Center"/>
+                            <TextBlock Text="Q"
+                                       FontSize="21"
+                                       FontWeight="Bold"
+                                       Foreground="#FFFFFF"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+
+                        </Border>
+
+                        <StackPanel x:Name="BrandText"
+                                    Spacing="1"
+                                    VerticalAlignment="Center">
+
+                            <TextBlock Text="ATELIER"
+                                       FontWeight="Bold"
+                                       FontSize="15"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+                            <TextBlock Text="QR CATALOG"
+                                       FontSize="9"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"/>
+
+                        </StackPanel>
 
                     </StackPanel>
 
-                </Border>
+                </StackPanel>
 
-            </StackPanel>
+                <!-- Section label -->
 
-        </Grid>
+                <TextBlock Grid.Row="1"
+                           Text="WORKSPACE"
+                           FontSize="9"
+                           FontWeight="Bold"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           Margin="7,0,0,12"/>
 
-        <!-- TOP TOOLBAR -->
+                <!-- Navigation -->
 
-        <Grid Grid.Row="1"
-              ColumnDefinitions="*,Auto"
-              Margin="0,0,0,20">
+                <StackPanel Grid.Row="2"
+                            Spacing="5">
 
-            <StackPanel Orientation="Horizontal"
-                        Spacing="12"
-                        VerticalAlignment="Center">
+                    <Button Classes="nav-button"
+                            Command="{Binding NavigateToCatalogCommand}">
 
-                <Border Background="{DynamicResource SurfaceAltBrush}"
-                        CornerRadius="8"
-                        Padding="10">
+                        <Grid ColumnDefinitions="3,36,*"
+                              ColumnSpacing="9">
 
-                    <TextBlock Text="XLSX"
-                               FontSize="11"
-                               FontWeight="Bold"
-                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                            <Border Background="{DynamicResource AccentBrush}"
+                                    IsVisible="{Binding IsCatalogPage}"
+                                    CornerRadius="3"/>
 
-                </Border>
+                            <TextBlock Grid.Column="1"
+                                       Text="01"
+                                       FontSize="11"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource AccentBrush}"
+                                       VerticalAlignment="Center"/>
 
-                <StackPanel Spacing="3"
+                            <TextBlock x:Name="CatalogNavLabel"
+                                       Grid.Column="2"
+                                       Text="Каталог"
+                                       FontSize="13"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+                        </Grid>
+
+                    </Button>
+
+                    <Button Classes="nav-button"
+                            Command="{Binding NavigateToAppearanceCommand}">
+
+                        <Grid ColumnDefinitions="3,36,*"
+                              ColumnSpacing="9">
+
+                            <Border Background="{DynamicResource AccentBrush}"
+                                    IsVisible="{Binding IsAppearancePage}"
+                                    CornerRadius="3"/>
+
+                            <TextBlock Grid.Column="1"
+                                       Text="02"
+                                       FontSize="11"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource AccentBrush}"
+                                       VerticalAlignment="Center"/>
+
+                            <TextBlock x:Name="AppearanceNavLabel"
+                                       Grid.Column="2"
+                                       Text="Оформление"
+                                       FontSize="13"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+                        </Grid>
+
+                    </Button>
+
+                    <Button Classes="nav-button"
+                            Command="{Binding NavigateToQrSettingsCommand}">
+
+                        <Grid ColumnDefinitions="3,36,*"
+                              ColumnSpacing="9">
+
+                            <Border Background="{DynamicResource AccentBrush}"
+                                    IsVisible="{Binding IsQrSettingsPage}"
+                                    CornerRadius="3"/>
+
+                            <TextBlock Grid.Column="1"
+                                       Text="03"
+                                       FontSize="11"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource AccentBrush}"
+                                       VerticalAlignment="Center"/>
+
+                            <TextBlock x:Name="QrNavLabel"
+                                       Grid.Column="2"
+                                       Text="QR Editor"
+                                       FontSize="13"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+                        </Grid>
+
+                    </Button>
+
+                    <Button Classes="nav-button"
+                            Command="{Binding NavigateToGeneralSettingsCommand}">
+
+                        <Grid ColumnDefinitions="3,36,*"
+                              ColumnSpacing="9">
+
+                            <Border Background="{DynamicResource AccentBrush}"
+                                    IsVisible="{Binding IsGeneralSettingsPage}"
+                                    CornerRadius="3"/>
+
+                            <TextBlock Grid.Column="1"
+                                       Text="04"
+                                       FontSize="11"
+                                       FontWeight="Bold"
+                                       Foreground="{DynamicResource AccentBrush}"
+                                       VerticalAlignment="Center"/>
+
+                            <TextBlock x:Name="GeneralNavLabel"
+                                       Grid.Column="2"
+                                       Text="Настройки"
+                                       FontSize="13"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"/>
+
+                        </Grid>
+
+                    </Button>
+
+                </StackPanel>
+
+                <!-- Sidebar footer -->
+
+                <StackPanel Grid.Row="3"
+                            Margin="5,15,5,0"
+                            Spacing="5">
+
+                    <Border Height="1"
+                            Background="{DynamicResource BorderBrush}"/>
+
+                    <TextBlock Text="CATALOG ATELIER"
+                               FontSize="9"
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               Margin="0,8,0,0"/>
+
+                    <TextBlock Text="Desktop Edition · v1.0"
+                               FontSize="10"
+                               Foreground="{DynamicResource TextSecondaryBrush}"/>
+
+                </StackPanel>
+
+            </Grid>
+
+        </Border>
+
+        <!-- MAIN CONTENT -->
+
+        <Grid Grid.Column="1"
+              Margin="28,22,28,18"
+              RowDefinitions="Auto,*,Auto">
+
+            <!-- TOP BAR -->
+
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="*,Auto"
+                  Margin="0,0,0,20">
+
+                <StackPanel Spacing="5">
+
+                    <TextBlock Text="CATALOG ATELIER  /  WORKSPACE"
+                               Classes="overline"/>
+
+					<TextBlock Text="{Binding CurrentPageTitle}"
+					           Classes="page-title"/>
+
+                    <TextBlock Text="{Binding CurrentPageSubtitle}"
+                               Classes="caption"
+                               TextWrapping="Wrap"/>
+
+                </StackPanel>
+
+                <!-- Catalog actions -->
+
+                <StackPanel Grid.Column="1"
+                            IsVisible="{Binding IsCatalogPage}"
+                            Orientation="Horizontal"
+                            Spacing="9"
                             VerticalAlignment="Center">
 
-                    <TextBlock Text="ТЕКУЩИЙ ИСТОЧНИК"
-                               Classes="overline"/>
+                    <Button Classes="secondary"
+                            Content="Импорт Excel"
+                            Click="OnImportClick"
+                            IsEnabled="{Binding CanImport}"/>
 
-                    <TextBlock Text="{Binding SourceFileName}"
-                               Classes="body"
-                               FontWeight="SemiBold"/>
+                    <Button Classes="primary"
+                            Content="Экспортировать →"
+                            Click="OnExportClick"
+                            IsEnabled="{Binding CanExport}"/>
 
                 </StackPanel>
 
-            </StackPanel>
-
-            <StackPanel Grid.Column="1"
-                        Orientation="Horizontal"
-                        Spacing="10">
-
-                <Button Classes="ghost animated"
-                        Content="Загрузить Excel"
-                        Click="OnImportClick"
-                        IsEnabled="{Binding CanImport}"/>
-
-                <Button Classes="primary animated"
-                        Content="Экспортировать каталог  →"
-                        Click="OnExportClick"
-                        IsEnabled="{Binding CanExport}"/>
-
-            </StackPanel>
-
-        </Grid>
-
-       <!-- MAIN WORKSPACE -->
-        
-        <ScrollViewer Grid.Row="2"
-                      x:Name="WorkspaceScrollViewer"
-                      VerticalScrollBarVisibility="Auto"
-                      HorizontalScrollBarVisibility="Disabled">
-        
-            <Grid x:Name="WorkspaceGrid"
-                  ColumnDefinitions="1.85*,1*"
-                  RowDefinitions="*"
-                  ColumnSpacing="18">
-        
-                <!-- CATALOG -->
-        
-                <Border x:Name="CatalogPanel"
-                        Grid.Column="0"
-                        Grid.Row="0"
-                        Classes="panel"
-                        Padding="22">
-        
-                    <Grid RowDefinitions="Auto,Auto,*">
-        
-                        <Grid ColumnDefinitions="*,Auto">
-        
-                            <StackPanel Spacing="5">
-        
-                                <TextBlock Text="01 / CATALOG"
-                                           Classes="overline"/>
-        
-                                <TextBlock Text="Товары"
-                                           Classes="section-title"
-                                           FontSize="23"/>
-        
-                                <TextBlock Text="Импортированные позиции исходного файла"
-                                           Classes="caption"/>
-        
-                            </StackPanel>
-        
-                            <StackPanel Grid.Column="1"
-                                        VerticalAlignment="Center"
-                                        HorizontalAlignment="Right"
-                                        Spacing="5">
-        
-                                <TextBlock Text="ПОЗИЦИЙ"
-                                           Classes="overline"
-                                           HorizontalAlignment="Right"/>
-        
-                                <TextBlock Text="{Binding ImportedCount}"
-                                           FontSize="25"
-                                           FontWeight="Bold"
-                                           Foreground="{DynamicResource AccentBrush}"
-                                           HorizontalAlignment="Right"/>
-        
-                            </StackPanel>
-        
-                        </Grid>
-        
-                        <!-- TABLE HEADER -->
-        
-                        <Border Grid.Row="1"
-                                Background="{DynamicResource TableHeaderBrush}"
-                                CornerRadius="6"
-                                Padding="12,11"
-                                Margin="0,22,0,8">
-        
-                            <Grid ColumnDefinitions="42,1.25*,2*,48">
-        
-                                <TextBlock Text="№" Classes="overline"/>
-        
-                                <TextBlock Grid.Column="1"
-                                           Text="Бренд"
-                                           Classes="overline"/>
-        
-                                <TextBlock Grid.Column="2"
-                                           Text="Наименование"
-                                           Classes="overline"/>
-        
-                                <TextBlock Grid.Column="3"
-                                           Text="Пол"
-                                           Classes="overline"
-                                           HorizontalAlignment="Center"/>
-        
-                            </Grid>
-        
-                        </Border>
-        
-                        <!-- PRODUCTS -->
-        
-                        <ListBox Grid.Row="2"
-                                 ItemsSource="{Binding Products}"
-                                 SelectedItem="{Binding SelectedProduct}"
-                                 Background="Transparent"
-                                 BorderThickness="0"
-                                 ScrollViewer.VerticalScrollBarVisibility="Auto">
-        
-                            <ListBox.ItemTemplate>
-        
-                                <DataTemplate x:DataType="models:Product">
-        
-                                    <Border Padding="12,14"
-                                            BorderBrush="{DynamicResource BorderBrush}"
-                                            BorderThickness="0,0,0,1">
-        
-                                        <Grid ColumnDefinitions="42,1.25*,2*,48">
-        
-                                            <TextBlock Text="{Binding Number}"
-                                                       FontSize="12"
-                                                       Foreground="{DynamicResource TextSecondaryBrush}"
-                                                       VerticalAlignment="Center"/>
-        
-                                            <TextBlock Grid.Column="1"
-                                                       Text="{Binding Brand}"
-                                                       FontSize="12"
-                                                       FontWeight="SemiBold"
-                                                       Foreground="{DynamicResource TextPrimaryBrush}"
-                                                       VerticalAlignment="Center"
-                                                       TextWrapping="Wrap"/>
-        
-                                            <TextBlock Grid.Column="2"
-                                                       Text="{Binding Name}"
-                                                       FontSize="12"
-                                                       Foreground="{DynamicResource TextPrimaryBrush}"
-                                                       VerticalAlignment="Center"
-                                                       TextWrapping="Wrap"/>
-        
-                                            <Border Grid.Column="3"
-                                                    Background="{DynamicResource SurfaceAltBrush}"
-                                                    CornerRadius="5"
-                                                    Padding="6,4"
-                                                    HorizontalAlignment="Center"
-                                                    VerticalAlignment="Center">
-        
-                                                <TextBlock Text="{Binding Gender}"
-                                                           FontSize="11"
-                                                           FontWeight="Bold"
-                                                           Foreground="{DynamicResource AccentBrush}"/>
-        
-                                            </Border>
-        
-                                        </Grid>
-        
-                                    </Border>
-        
-                                </DataTemplate>
-        
-                            </ListBox.ItemTemplate>
-        
-                        </ListBox>
-        
-                    </Grid>
-        
-                </Border>
-        
-                <!-- INSPECTOR -->
-        
-                <Grid x:Name="InspectorPanel"
-                      Grid.Column="1"
-                      Grid.Row="0"
-                      RowDefinitions="*,Auto"
-                      RowSpacing="14">
-        
-                    <!-- QR PREVIEW -->
-        
-                    <Border Grid.Row="0"
-                            Classes="panel"
-                            Padding="22">
-        
-                        <Grid RowDefinitions="Auto,*,Auto">
-        
-                            <StackPanel Spacing="6">
-        
-                                <TextBlock Text="02 / INSPECTOR"
-                                           Classes="overline"/>
-        
-                                <TextBlock Text="Предпросмотр"
-                                           Classes="section-title"
-                                           FontSize="23"/>
-        
-                                <TextBlock Text="Индивидуальный идентификатор позиции"
-                                           Classes="caption"
-                                           TextWrapping="Wrap"/>
-        
-                            </StackPanel>
-        
-                            <Border Grid.Row="1"
-                                    Background="{DynamicResource PreviewBackgroundBrush}"
-                                    CornerRadius="8"
-                                    Margin="0,20,0,20"
-                                    Padding="18"
-                                    BorderBrush="{DynamicResource BorderBrush}"
-                                    BorderThickness="1">
-        
-                                <Image Source="{Binding PreviewImage}"
-                                       Stretch="Uniform"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"
-                                       MaxWidth="250"
-                                       MaxHeight="250"/>
-        
-                            </Border>
-        
-                            <StackPanel Grid.Row="2"
-                                        Spacing="9">
-        
-                                <TextBlock Text="ЗАШИФРОВАННЫЕ ДАННЫЕ"
-                                           Classes="overline"/>
-        
-                                <Border Background="{DynamicResource SurfaceAltBrush}"
-                                        CornerRadius="7"
-                                        Padding="13">
-        
-                                    <TextBlock Text="{Binding PreviewPayload}"
-                                               FontFamily="Monospace"
-                                               FontSize="11"
-                                               Foreground="{DynamicResource TextPrimaryBrush}"
-                                               TextWrapping="Wrap"/>
-        
-                                </Border>
-        
-                            </StackPanel>
-        
-                        </Grid>
-        
-                    </Border>
-        
-                    <!-- QR SETTINGS -->
-        
-                    <Border Grid.Row="1"
-                            Classes="panel"
-                            Padding="18">
-        
-                        <StackPanel Spacing="12">
-        
-                            <Grid ColumnDefinitions="*,Auto">
-        
-                                <StackPanel Spacing="4">
-        
-                                    <TextBlock Text="03 / GENERATION"
-                                               Classes="overline"/>
-        
-                                    <TextBlock Text="Параметры QR"
-                                               FontSize="15"
-                                               FontWeight="SemiBold"
-                                               Foreground="{DynamicResource TextPrimaryBrush}"/>
-        
-                                </StackPanel>
-        
-                                <Border Grid.Column="1"
-                                        Classes="label"
-                                        VerticalAlignment="Center">
-        
-                                    <TextBlock Text="LIVE"
-                                               FontSize="9"
-                                               FontWeight="Bold"
-                                               Foreground="{DynamicResource AccentBrush}"/>
-        
-                                </Border>
-        
-                            </Grid>
-        
-                            <Grid ColumnDefinitions="*,Auto">
-        
-                                <StackPanel Spacing="3">
-        
-                                    <TextBlock Text="Размер модуля"
-                                               Classes="body"/>
-        
-                                    <TextBlock Text="В пикселях"
-                                               Classes="caption"/>
-        
-                                </StackPanel>
-        
-                                <ComboBox Grid.Column="1"
-                                          Width="105"
-                                          ItemsSource="{Binding QrPixelOptions}"
-                                          SelectedItem="{Binding SelectedQrPixelsPerModule}"/>
-        
-                            </Grid>
-        
-                        </StackPanel>
-        
-                    </Border>
-        
-                </Grid>
-        
             </Grid>
-        
-        </ScrollViewer>
 
-        <!-- FOOTER / STATUS -->
+            <!-- PAGE HOST -->
 
-        <Grid Grid.Row="3"
-              ColumnDefinitions="*,Auto"
-              Margin="0,18,0,0">
+            <Border Grid.Row="1"
+                    Background="Transparent">
 
-            <StackPanel Orientation="Horizontal"
-                        Spacing="8"
-                        VerticalAlignment="Center">
+                <ContentControl Content="{Binding CurrentPageViewModel}"/>
 
-                <Ellipse Width="6"
-                         Height="6"
-                         Fill="{DynamicResource SuccessBrush}"
-                         VerticalAlignment="Center"/>
+            </Border>
 
-                <TextBlock Text="{Binding StatusMessage}"
-                           FontSize="11"
-                           Foreground="{DynamicResource TextSecondaryBrush}"
-                           TextWrapping="Wrap"
-                           VerticalAlignment="Center"/>
+            <!-- STATUS BAR -->
 
-            </StackPanel>
+            <Border Grid.Row="2"
+                    Margin="0,14,0,0"
+                    Padding="13,9"
+                    Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}"
+                    BorderThickness="1"
+                    CornerRadius="7">
 
-            <StackPanel Grid.Column="1"
-                        Orientation="Horizontal"
-                        Spacing="16"
-                        VerticalAlignment="Center">
+                <Grid ColumnDefinitions="*,Auto">
 
-                <StackPanel Orientation="Horizontal"
-                            Spacing="5">
-
-                    <TextBlock Text="IMPORT"
-                               Classes="overline"/>
-
-                    <TextBlock Text="{Binding ImportedCount}"
+                    <TextBlock Text="{Binding StatusMessage}"
                                FontSize="11"
-                               FontWeight="Bold"
-                               Foreground="{DynamicResource SuccessBrush}"/>
+                               Foreground="{DynamicResource TextSecondaryBrush}"
+                               VerticalAlignment="Center"
+                               TextWrapping="Wrap"/>
 
-                </StackPanel>
+                    <TextBlock Grid.Column="1"
+                               Text="ATELIER / LOCAL"
+                               FontSize="9"
+                               Foreground="{DynamicResource AccentBrush}"
+                               VerticalAlignment="Center"/>
 
-                <StackPanel Orientation="Horizontal"
-                            Spacing="5">
+                </Grid>
 
-                    <TextBlock Text="SKIPPED"
-                               Classes="overline"/>
-
-                    <TextBlock Text="{Binding SkippedCount}"
-                               FontSize="11"
-                               FontWeight="Bold"
-                               Foreground="{DynamicResource WarningBrush}"/>
-
-                </StackPanel>
-
-                <TextBlock Text="ATELIER / 01"
-                           Classes="overline"/>
-
-            </StackPanel>
+            </Border>
 
         </Grid>
 
