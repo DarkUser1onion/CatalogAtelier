@@ -5,12 +5,18 @@ using QrCatalogGenerator.Services.Theme;
 
 namespace QrCatalogGenerator.ViewModels.Pages;
 
+/// <summary>
+/// Provides bindable properties for the application appearance settings page.
+/// </summary>
 public sealed class AppearancePageViewModel : ViewModelBase
 {
     private readonly AppSettings _settings;
     private readonly SettingsService _settingsService;
     private readonly ThemeService _themeService;
 
+    /// <summary>
+    /// Gets the available application themes.
+    /// </summary>
     public IReadOnlyList<string> ThemeOptions { get; } =
     [
         "Editorial",
@@ -19,6 +25,9 @@ public sealed class AppearancePageViewModel : ViewModelBase
         "Glass"
     ];
 
+    /// <summary>
+    /// Gets the available interface accent colors.
+    /// </summary>
     public IReadOnlyList<string> AccentOptions { get; } =
     [
         "Olive",
@@ -28,6 +37,9 @@ public sealed class AppearancePageViewModel : ViewModelBase
         "Amber"
     ];
 
+    /// <summary>
+    /// Gets the available interface density options.
+    /// </summary>
     public IReadOnlyList<string> UiDensityOptions { get; } =
     [
         "Compact",
@@ -35,6 +47,9 @@ public sealed class AppearancePageViewModel : ViewModelBase
         "Spacious"
     ];
 
+    /// <summary>
+    /// Gets the available native window effect modes.
+    /// </summary>
     public IReadOnlyList<string> WindowEffectOptions { get; } =
     [
         "Opaque",
@@ -42,6 +57,9 @@ public sealed class AppearancePageViewModel : ViewModelBase
         "Transparent"
     ];
 
+    /// <summary>
+    /// Gets a description of the currently selected theme.
+    /// </summary>
     public string ThemeDescription =>
         SelectedTheme switch
         {
@@ -56,18 +74,27 @@ public sealed class AppearancePageViewModel : ViewModelBase
             _ => string.Empty
         };
 
+    /// <summary>
+    /// Gets whether the window opacity control is enabled.
+    /// </summary>
     public bool IsOpacityEnabled =>
         _settings.WindowEffect != "Opaque";
 
     private string _saveStatus =
         "Изменения применяются автоматически.";
 
+    /// <summary>
+    /// Gets the latest status of applying and saving appearance settings.
+    /// </summary>
     public string SaveStatus
     {
         get => _saveStatus;
         private set => SetProperty(ref _saveStatus, value);
     }
 
+    /// <summary>
+    /// Gets or sets the selected application theme. Changes are applied and saved automatically.
+    /// </summary>
     public string SelectedTheme
     {
         get => _settings.Theme;
@@ -84,6 +111,9 @@ public sealed class AppearancePageViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Gets or sets the selected interface accent color. Changes are applied and saved automatically.
+    /// </summary>
     public string SelectedAccentColor
     {
         get => _settings.AccentColor;
@@ -99,6 +129,9 @@ public sealed class AppearancePageViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Gets or sets the interface density. Changes are applied and saved automatically.
+    /// </summary>
     public string SelectedUiDensity
     {
         get => _settings.UiDensity;
@@ -114,6 +147,9 @@ public sealed class AppearancePageViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Gets or sets the interface scale factor, clamped to the range 0.9 through 1.25.
+    /// </summary>
     public double UiScale
     {
         get => _settings.UiScale;
@@ -131,6 +167,9 @@ public sealed class AppearancePageViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Gets or sets the window surface opacity, clamped to the range 0.65 through 1.0.
+    /// </summary>
     public double SurfaceOpacity
     {
         get => _settings.SurfaceOpacity;
@@ -148,6 +187,9 @@ public sealed class AppearancePageViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Gets or sets the native window effect mode. Changes are applied and saved automatically.
+    /// </summary>
     public string SelectedWindowEffect
     {
         get => _settings.WindowEffect;
@@ -165,6 +207,9 @@ public sealed class AppearancePageViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Gets or sets whether the window blur effect is enabled.
+    /// </summary>
     public bool EnableBlur
     {
         get => _settings.EnableBlur;
@@ -180,6 +225,9 @@ public sealed class AppearancePageViewModel : ViewModelBase
         }
     }
 
+	/// <summary>
+	/// Gets or sets whether rounded interface corners are enabled.
+	/// </summary>
 	public bool RoundedCorners
 	{
 	    get => _settings.RoundedCorners;
@@ -195,6 +243,9 @@ public sealed class AppearancePageViewModel : ViewModelBase
 	    }
 	}
 
+    /// <summary>
+    /// Initializes a new instance of the appearance page view model.
+    /// </summary>
     public AppearancePageViewModel(
         AppSettings settings,
         SettingsService settingsService,

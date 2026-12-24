@@ -7,6 +7,8 @@ using QrCatalogGenerator.ViewModels;
 
 namespace QrCatalogGenerator.Views;
 
+/// Represents the main application window and handles catalog file selection,
+/// export dialogs, and responsive navigation layout.
 public partial class MainWindow : Window
 {
     private MainWindowViewModel ViewModel =>
@@ -14,6 +16,7 @@ public partial class MainWindow : Window
 
     private bool _isCompactNavigation;
 
+    /// Initializes the main window and registers layout update handlers.
     public MainWindow()
     {
         InitializeComponent();

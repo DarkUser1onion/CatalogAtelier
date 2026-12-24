@@ -16,8 +16,14 @@ public sealed class SettingsService
 
     private readonly string _settingsDirectory;
 
+    /// <summary>
+    /// Gets the full path to the JSON file containing user settings.
+    /// </summary>
     public string SettingsFilePath { get; }
 
+    /// <summary>
+    /// Initializes a settings service and determines the user configuration path.
+    /// </summary>
     public SettingsService()
     {
         var configRoot =
@@ -47,8 +53,16 @@ public sealed class SettingsService
     }
 
     /// <summary>
-    /// Loads settings or returns defaults.
+    /// Loads settings from the JSON configuration file.
+    /// Returns default settings when the file does not exist or contains invalid JSON.
     /// </summary>
+    /// <returns>The loaded and normalized application settings.</returns>
+    /// <exception cref="IOException">
+    /// Thrown when the configuration file cannot be read.
+    /// </exception>
+    /// <exception cref="UnauthorizedAccessException">
+    /// Thrown when access to the configuration file is denied.
+    /// </exception>
     public AppSettings Load()
     {
         if (!File.Exists(SettingsFilePath))
@@ -72,8 +86,19 @@ public sealed class SettingsService
     }
 
     /// <summary>
-    /// Saves application settings atomically.
+    /// Normalizes and saves application settings using a temporary file
+    /// before replacing the existing configuration.
     /// </summary>
+    /// <param name="settings">Application settings to save.</param>
+    /// <exception cref="ArgumentNullException">
+    /// Thrown when the settings argument is null.
+    /// </exception>
+    /// <exception cref="IOException">
+    /// Thrown when the configuration file cannot be written or replaced.
+    /// </exception>
+    /// <exception cref="UnauthorizedAccessException">
+    /// Thrown when access to the configuration directory is denied.
+    /// </exception>
     public void Save(AppSettings settings)
     {
         ArgumentNullException.ThrowIfNull(settings);
@@ -105,8 +130,15 @@ public sealed class SettingsService
     }
 
     /// <summary>
-    /// Resets settings to default values.
+    /// Restores the default application settings and saves them to the configuration file.
     /// </summary>
+    /// <returns>The default application settings.</returns>
+    /// <exception cref="IOException">
+    /// Thrown when the default settings cannot be saved.
+    /// </exception>
+    /// <exception cref="UnauthorizedAccessException">
+    /// Thrown when access to the configuration directory is denied.
+    /// </exception>
     public AppSettings Reset()
     {
         var defaults = new AppSettings();

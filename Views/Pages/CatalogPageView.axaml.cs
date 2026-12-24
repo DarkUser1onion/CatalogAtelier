@@ -3,6 +3,8 @@ using Avalonia.Controls;
 
 namespace QrCatalogGenerator.Views.Pages;
 
+/// Represents the catalog page with the product list, QR preview,
+/// and responsive workspace layout.
 public partial class CatalogPageView : UserControl
 {
     private enum LayoutMode
@@ -17,6 +19,7 @@ public partial class CatalogPageView : UserControl
     private LayoutMode? _currentMode;
     private WindowBase? _hostWindow;
 
+    /// Initializes the catalog page and registers window lifecycle handlers.
     public CatalogPageView()
     {
         InitializeComponent();

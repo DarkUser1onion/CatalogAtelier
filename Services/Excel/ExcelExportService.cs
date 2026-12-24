@@ -15,6 +15,13 @@ public sealed class ExcelExportService
 
     private readonly QrCodeService _qrCodeService;
 
+    /// <summary>
+    /// Initializes a new instance of the Excel export service.
+    /// </summary>
+    /// <param name="qrCodeService">Service used to generate QR code images.</param>
+    /// <exception cref="ArgumentNullException">
+    /// Thrown when the QR code service is null.
+    /// </exception>
     public ExcelExportService(QrCodeService qrCodeService)
     {
         _qrCodeService = qrCodeService
@@ -22,8 +29,28 @@ public sealed class ExcelExportService
     }
 
     /// <summary>
-    /// Exports products into a new Excel workbook.
+    /// Exports products into a new Excel workbook with embedded QR code images.
     /// </summary>
+    /// <param name="products">Products to write into the workbook.</param>
+    /// <param name="outputPath">Path of the output XLSX file.</param>
+    /// <param name="pixelsPerModule">Number of pixels per QR code module.</param>
+    /// <param name="errorCorrection">QR error correction level: L, M, Q, or H.</param>
+    /// <param name="dataFormat">QR payload format: Full or Compact.</param>
+    /// <returns>
+    /// Export information, including the output path and generated QR code count.
+    /// </returns>
+    /// <exception cref="ArgumentNullException">
+    /// Thrown when the products collection is null.
+    /// </exception>
+    /// <exception cref="InvalidOperationException">
+    /// Thrown when there are no products or the output directory cannot be determined.
+    /// </exception>
+    /// <exception cref="ArgumentException">
+    /// Thrown when the output path is empty.
+    /// </exception>
+    /// <exception cref="NotSupportedException">
+    /// Thrown when the output file extension is not .xlsx.
+    /// </exception>
 	public ExcelExportResult Export(
 	    IReadOnlyList<Product> products,
 	    string outputPath,

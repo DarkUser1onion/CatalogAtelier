@@ -4,6 +4,9 @@ using QrCatalogGenerator.Services.Settings;
 
 namespace QrCatalogGenerator.ViewModels.Pages;
 
+/// <summary>
+/// Provides bindable properties for configuring QR code generation.
+/// </summary>
 public sealed class QrSettingsPageViewModel : ViewModelBase
 {
     private readonly AppSettings _settings;
@@ -11,25 +14,40 @@ public sealed class QrSettingsPageViewModel : ViewModelBase
     private readonly Action<int> _onQrSizeChanged;
     private readonly Action _onQrSettingsChanged;
 
+    /// <summary>
+    /// Gets the available QR code pixel-per-module values.
+    /// </summary>
     public IReadOnlyList<int> PixelOptions { get; } =
     [
         4, 6, 8, 10, 12, 16, 20
     ];
 
+    /// <summary>
+    /// Gets the available QR error correction levels.
+    /// </summary>
     public IReadOnlyList<string> ErrorCorrectionOptions { get; } =
     [
         "L", "M", "Q", "H"
     ];
 
+    /// <summary>
+    /// Gets the available QR payload formats.
+    /// </summary>
     public IReadOnlyList<string> DataFormatOptions { get; } =
     [
         "Full",
         "Compact"
     ];
 
+    /// <summary>
+    /// Gets a description of the selected QR module size.
+    /// </summary>
     public string SizeDescription =>
         $"Текущий размер: {PixelsPerModule} пикселей на модуль.";
 
+    /// <summary>
+    /// Gets a description of the selected error correction level.
+    /// </summary>
     public string ErrorCorrectionDescription =>
         ErrorCorrection switch
         {
@@ -40,6 +58,9 @@ public sealed class QrSettingsPageViewModel : ViewModelBase
             _ => "Выберите уровень коррекции."
         };
 
+     /// <summary>
+     /// Gets or sets the QR payload format.
+     /// </summary>
      public string DataFormat
      {
          get => _settings.QrDataFormat;
@@ -58,6 +79,9 @@ public sealed class QrSettingsPageViewModel : ViewModelBase
          }
      }
 
+     /// <summary>
+     /// Gets a description of the selected QR payload format.
+     /// </summary>
      public string DataFormatDescription =>
          DataFormat switch
          {
@@ -66,6 +90,9 @@ public sealed class QrSettingsPageViewModel : ViewModelBase
              _ => "Выберите формат данных."
          };
 
+    /// <summary>
+    /// Gets or sets the number of pixels per QR code module.
+    /// </summary>
     public int PixelsPerModule
     {
         get => _settings.QrPixelsPerModule;
@@ -84,6 +111,9 @@ public sealed class QrSettingsPageViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Gets or sets the QR error correction level.
+    /// </summary>
     public string ErrorCorrection
     {
         get => _settings.QrErrorCorrection;
@@ -102,6 +132,9 @@ public sealed class QrSettingsPageViewModel : ViewModelBase
         }
     }
 
+    /// <summary>
+    /// Initializes a new instance of the QR settings page view model.
+    /// </summary>
     public QrSettingsPageViewModel(
         AppSettings settings,
         SettingsService settingsService,

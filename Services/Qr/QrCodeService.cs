@@ -12,6 +12,18 @@ public sealed class QrCodeService
     private const int DefaultPixelsPerModule = 8;
     private const string DefaultErrorCorrection = "M";
 
+    /// <summary>
+    /// Creates a textual QR payload from the specified product.
+    /// </summary>
+    /// <param name="product">Product whose information will be encoded.</param>
+    /// <param name="dataFormat">Payload format: Full or Compact.</param>
+    /// <returns>Formatted product information to encode into a QR code.</returns>
+    /// <exception cref="ArgumentNullException">
+    /// Thrown when the product is null.
+    /// </exception>
+    /// <exception cref="ArgumentException">
+    /// Thrown when required product fields are empty or the format is unsupported.
+    /// </exception>
     public string CreatePayload(
         Product product,
         string dataFormat = "Full")
@@ -53,6 +65,21 @@ public sealed class QrCodeService
     }
 
 
+    /// <summary>
+    /// Generates a PNG image containing the product QR code.
+    /// </summary>
+    /// <param name="product">Product whose information will be encoded.</param>
+    /// <param name="pixelsPerModule">Number of pixels per QR code module, from 1 to 30.</param>
+    /// <param name="errorCorrection">QR error correction level: L, M, Q, or H.</param>
+    /// <param name="dataFormat">Payload format: Full or Compact.</param>
+    /// <returns>PNG image data as a byte array.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// Thrown when the module size is outside the supported range.
+    /// </exception>
+    /// <exception cref="ArgumentException">
+    /// Thrown when the error correction level or payload format is unsupported,
+    /// or required product data is missing.
+    /// </exception>
     public byte[] GeneratePng(
         Product product,
         int pixelsPerModule = DefaultPixelsPerModule,

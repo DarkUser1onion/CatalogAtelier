@@ -9,13 +9,18 @@ using QrCatalogGenerator.Views;
 
 namespace QrCatalogGenerator;
 
+/// Represents the Avalonia application and initializes its desktop lifetime,
+/// application services, settings, theme, and main window.
 public partial class App : Application
 {
+    /// Loads the Avalonia XAML resources associated with the application.
     public override void Initialize()
     {
         AvaloniaXamlLoader.Load(this);
     }
 
+    /// Configures desktop application services, loads user settings,
+    /// applies the theme, and creates the main application window.
     public override void OnFrameworkInitializationCompleted()
     {
 		if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)

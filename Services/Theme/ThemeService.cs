@@ -81,8 +81,16 @@ public sealed class ThemeService
         };
 
     /// <summary>
-    /// Attaches the native window to the theme service.
+    /// Attaches the native application window and applies the supplied settings.
     /// </summary>
+    /// <param name="window">Window whose appearance will be managed.</param>
+    /// <param name="settings">Settings used to initialize the appearance.</param>
+    /// <exception cref="ArgumentNullException">
+    /// Thrown when the window or settings argument is null.
+    /// </exception>
+    /// <exception cref="InvalidOperationException">
+    /// Thrown when the Avalonia application has not been initialized.
+    /// </exception>
     public void AttachWindow(Window window, AppSettings settings)
     {
         _window = window
@@ -92,8 +100,16 @@ public sealed class ThemeService
     }
 
     /// <summary>
-    /// Applies colors and window transparency settings.
+    /// Applies the selected theme, accent color, interface dimensions,
+    /// and window transparency configuration.
     /// </summary>
+    /// <param name="settings">Application settings that determine the appearance.</param>
+    /// <exception cref="ArgumentNullException">
+    /// Thrown when the settings argument is null.
+    /// </exception>
+    /// <exception cref="InvalidOperationException">
+    /// Thrown when the Avalonia application has not been initialized.
+    /// </exception>
     public void Apply(AppSettings settings)
     {
         ArgumentNullException.ThrowIfNull(settings);
@@ -177,8 +193,11 @@ public sealed class ThemeService
     }
 
     /// <summary>
-    /// Reports the transparency level actually provided by the platform.
+    /// Reports the transparency level currently provided by the native window.
     /// </summary>
+    /// <returns>
+    /// The actual transparency level, or a message indicating that no window is attached.
+    /// </returns>
     public string GetActualTransparencyLevel()
     {
         return _window?.ActualTransparencyLevel.ToString()

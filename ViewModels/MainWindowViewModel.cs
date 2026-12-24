@@ -13,6 +13,7 @@ using QrCatalogGenerator.ViewModels.Pages;
 
 namespace QrCatalogGenerator.ViewModels;
 
+/// Provides the main application state and coordinates catalog operations, QR generation, settings, and page navigation.
 public partial class MainWindowViewModel : ViewModelBase
 {
     private readonly ExcelImportService _excelImportService;
@@ -23,34 +24,42 @@ public partial class MainWindowViewModel : ViewModelBase
     private readonly ThemeService _themeService;
     private readonly AppSettings _settings;
 
+    /// Gets the observable collection of products currently loaded in the catalog.
     public ObservableCollection<Product> Products { get; } = new();
+    /// Gets whether the catalog contains no products and the application is not busy.
     public bool IsCatalogEmpty => Products.Count == 0 && !IsBusy;
 
+    /// Gets the available application theme names.
     public IReadOnlyList<string> ThemeOptions { get; } =
     [
         "Editorial", "Carbon", "Swiss", "Glass"
     ];
 
+    /// Gets the available interface accent colors.
     public IReadOnlyList<string> AccentOptions { get; } =
     [
         "Olive", "Cobalt", "Terracotta", "Plum", "Amber"
     ];
 
+    /// Gets the available interface density options.
     public IReadOnlyList<string> DensityOptions { get; } =
     [
         "Compact", "Comfortable", "Spacious"
     ];
 
+    /// Gets the available native window effect modes.
     public IReadOnlyList<string> WindowEffectOptions { get; } =
     [
         "Opaque", "Acrylic", "Transparent"
     ];
 
+    /// Gets the available interface scale options.
     public IReadOnlyList<string> ScaleOptions { get; } =
     [
         "90%", "100%", "110%", "125%"
     ];
 
+    /// Gets the available QR code pixel-per-module values.
     public IReadOnlyList<int> QrPixelOptions { get; } =
     [
         4, 6, 8, 10, 12, 16, 20
@@ -58,6 +67,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private Product? _selectedProduct;
 
+    /// Gets or sets the currently selected catalog product. Changing the selection updates the QR preview.
     public Product? SelectedProduct
     {
         get => _selectedProduct;
@@ -70,6 +80,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
 	private Bitmap? _previewImage;
 
+	/// Gets the generated QR code image for the selected product, if available.
 	public Bitmap? PreviewImage
 	{
 	    get => _previewImage;
@@ -80,11 +91,13 @@ public partial class MainWindowViewModel : ViewModelBase
 	    }
 	}
 
+	/// Gets whether a QR preview image is currently unavailable.
 	public bool IsPreviewEmpty => PreviewImage is null;
 
     private string _previewPayload =
         "Выберите товар для просмотра QR-кода.";
 
+    /// Gets the textual data encoded in the currently selected product QR code.
     public string PreviewPayload
     {
         get => _previewPayload;
@@ -94,6 +107,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private string _previewVerificationStatus =
         "Ожидает проверки QR-кода.";
 
+    /// Gets the status of the automatic QR readability and payload verification.
     public string PreviewVerificationStatus
     {
         get => _previewVerificationStatus;
@@ -105,6 +119,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private string _statusMessage =
         "Загрузите Excel-файл для начала работы.";
 
+    /// Gets the current application status or operation result message.
     public string StatusMessage
     {
         get => _statusMessage;
@@ -119,6 +134,7 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
+    /// Gets whether the current status message represents an error.
     public bool IsStatusError =>
         StatusMessage.StartsWith("Ошибка", StringComparison.OrdinalIgnoreCase) ||
         StatusMessage.StartsWith("Не удалось", StringComparison.OrdinalIgnoreCase) ||
@@ -127,10 +143,12 @@ public partial class MainWindowViewModel : ViewModelBase
         StatusMessage.StartsWith("Неподдерживаемый", StringComparison.OrdinalIgnoreCase) ||
         StatusMessage.StartsWith("Некорректная структура", StringComparison.OrdinalIgnoreCase);
 
+    /// Gets whether the import result contains skipped product rows.
     public bool IsStatusWarning =>
         StatusMessage.StartsWith("Импорт завершён", StringComparison.OrdinalIgnoreCase)
         && SkippedCount > 0;
 
+    /// Gets whether the current import or export operation completed successfully without warnings.
     public bool IsStatusSuccess =>
         !IsStatusError &&
         !IsStatusWarning &&
@@ -139,6 +157,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private string _sourceFileName = "Файл не загружен";
 
+    /// Gets the name of the source Excel file selected for import.
     public string SourceFileName
     {
         get => _sourceFileName;
@@ -147,6 +166,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private int _importedCount;
 
+    /// Gets the number of successfully imported product records.
     public int ImportedCount
     {
         get => _importedCount;
@@ -155,6 +175,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private int _skippedCount;
 
+    /// Gets the number of product rows skipped because of validation issues.
     public int SkippedCount
     {
         get => _skippedCount;
@@ -163,6 +184,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private bool _isBusy;
 
+    /// Gets whether an import or export operation is currently in progress.
     public bool IsBusy
     {
         get => _isBusy;
@@ -177,12 +199,15 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
+    /// Gets whether an Excel import operation can currently be started.
     public bool CanImport => !IsBusy;
 
+    /// Gets whether export is available because the application is idle and the catalog contains products.
     public bool CanExport => !IsBusy && Products.Count > 0;
 
     private int _selectedQrPixelsPerModule = 8;
 
+    /// Gets or sets the number of pixels per QR code module. Changing the value updates the preview and saves the setting.
     public int SelectedQrPixelsPerModule
     {
         get => _selectedQrPixelsPerModule;
@@ -200,6 +225,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     // Appearance settings
 
+    /// Gets or sets the selected application theme.
     public string SelectedTheme
     {
         get => _settings.Theme;
@@ -215,6 +241,7 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
+    /// Gets or sets the selected interface accent color.
     public string SelectedAccentColor
     {
         get => _settings.AccentColor;
@@ -230,6 +257,7 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
+    /// Gets or sets the selected interface density.
     public string SelectedDensity
     {
         get => _settings.UiDensity;
@@ -245,6 +273,7 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
+    /// Gets or sets the selected native window effect mode.
     public string SelectedWindowEffect
     {
         get => _settings.WindowEffect;
@@ -260,6 +289,7 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
+    /// Gets or sets the application window surface opacity, normalized to the supported range.
     public double SurfaceOpacity
     {
         get => _settings.SurfaceOpacity;
@@ -277,6 +307,7 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
+    /// Gets or sets the interface scale represented as a percentage string.
     public string SelectedScale
     {
         get => $"{_settings.UiScale * 100:0}%";
@@ -296,6 +327,7 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
+    /// Gets or sets whether the window blur effect is enabled.
     public bool EnableBlur
     {
         get => _settings.EnableBlur;
@@ -311,6 +343,7 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
+    /// Gets or sets whether interface animations are enabled.
     public bool EnableAnimations
     {
         get => _settings.EnableAnimations;
@@ -326,6 +359,7 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
+    /// Gets or sets whether rounded interface corners are enabled.
     public bool RoundedCorners
     {
         get => _settings.RoundedCorners;
@@ -341,6 +375,7 @@ public partial class MainWindowViewModel : ViewModelBase
         }
     }
 
+    /// Gets or sets whether the navigation sidebar is visible.
     public bool ShowSidebar
     {
         get => _settings.ShowSidebar;
@@ -358,6 +393,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     // Constructors
 
+    /// Initializes the main view model using default application services and settings.
     public MainWindowViewModel()
         : this(
             new SettingsService(),
@@ -366,6 +402,11 @@ public partial class MainWindowViewModel : ViewModelBase
     {
     }
 
+    /// Initializes the main view model using the supplied application services and settings.
+    /// <param name="settingsService">Service responsible for loading and saving application settings.</param>
+    /// <param name="themeService">Service responsible for applying application themes.</param>
+    /// <param name="settings">Application settings shared by the main view model and its page view models.</param>
+    /// <exception cref="ArgumentNullException">Thrown when one of the supplied dependencies is null.</exception>
     public MainWindowViewModel(
         SettingsService settingsService,
         ThemeService themeService,
@@ -431,6 +472,9 @@ public partial class MainWindowViewModel : ViewModelBase
 
     // Excel import
 
+    /// Imports products from an Excel workbook and updates the catalog and import status.
+    /// <param name="filePath">Path to the source XLSX workbook.</param>
+    /// <returns>A task representing the asynchronous import operation.</returns>
     public async Task ImportAsync(string filePath)
     {
         if (IsBusy)
@@ -526,6 +570,9 @@ public partial class MainWindowViewModel : ViewModelBase
 
     // Excel export
 
+    /// Exports the currently loaded products into a new Excel workbook with embedded QR code images.
+    /// <param name="outputPath">Path where the generated XLSX workbook will be saved.</param>
+    /// <returns>A task representing the asynchronous export operation.</returns>
     public async Task ExportAsync(string outputPath)
     {
         if (IsBusy || Products.Count == 0)
@@ -676,6 +723,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private ViewModelBase _currentPageViewModel = null!;
 
+    /// Gets the view model associated with the currently displayed application page.
     public ViewModelBase CurrentPageViewModel
     {
         get => _currentPageViewModel;
@@ -686,6 +734,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private string _currentPageTitle = "Каталог";
 
+    /// Gets the title of the currently displayed application page.
     public string CurrentPageTitle
     {
         get => _currentPageTitle;
@@ -695,6 +744,7 @@ public partial class MainWindowViewModel : ViewModelBase
     private string _currentPageSubtitle =
         "Управление товарами и генерация QR-кодов.";
 
+    /// Gets the subtitle of the currently displayed application page.
     public string CurrentPageSubtitle
     {
         get => _currentPageSubtitle;
@@ -703,6 +753,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private bool _isCatalogPage = true;
 
+    /// Gets whether the catalog page is currently active.
     public bool IsCatalogPage
     {
         get => _isCatalogPage;
@@ -711,6 +762,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private bool _isAppearancePage;
 
+    /// Gets whether the appearance page is currently active.
     public bool IsAppearancePage
     {
         get => _isAppearancePage;
@@ -719,6 +771,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private bool _isQrSettingsPage;
 
+    /// Gets whether the QR settings page is currently active.
     public bool IsQrSettingsPage
     {
         get => _isQrSettingsPage;
@@ -727,6 +780,7 @@ public partial class MainWindowViewModel : ViewModelBase
 
     private bool _isGeneralSettingsPage;
 
+    /// Gets whether the general settings page is currently active.
     public bool IsGeneralSettingsPage
     {
         get => _isGeneralSettingsPage;
@@ -735,12 +789,16 @@ public partial class MainWindowViewModel : ViewModelBase
 
     // Navigation commands
 
+    /// Gets the command that navigates to the catalog page.
     public RelayCommand NavigateToCatalogCommand { get; }
 
+    /// Gets the command that navigates to the appearance settings page.
     public RelayCommand NavigateToAppearanceCommand { get; }
 
+    /// Gets the command that navigates to the QR settings page.
     public RelayCommand NavigateToQrSettingsCommand { get; }
 
+    /// Gets the command that navigates to the general settings page.
     public RelayCommand NavigateToGeneralSettingsCommand { get; }
 
     private void NavigateToCatalog()

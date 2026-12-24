@@ -22,6 +22,7 @@
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <Company>_segfault*</Company>
     <RepositoryUrl>https://github.com/DarkUser1onion/CatalogAtelier</RepositoryUrl>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>
