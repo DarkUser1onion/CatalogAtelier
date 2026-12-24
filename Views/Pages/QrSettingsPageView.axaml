@@ -58,22 +58,22 @@
                 <Border Height="1"
                         Background="{DynamicResource BorderBrush}"/>
 
-                <StackPanel Spacing="5">
 
-                    <TextBlock Text="Коррекция ошибок"
-                               Classes="body"
-                               FontWeight="SemiBold"/>
+				<StackPanel Spacing="12">
 
-                    <TextBlock Text="{Binding ErrorCorrection}"
-                               FontSize="22"
-                               FontWeight="Bold"
-                               Foreground="{DynamicResource AccentBrush}"/>
+				    <TextBlock Text="Коррекция ошибок"
+				               Classes="body"
+				               FontWeight="SemiBold"/>
 
-                    <TextBlock Text="Текущий уровень коррекции генератора. Расширенную настройку уровней добавим отдельным этапом вместе с тестами сканирования."
-                               Classes="caption"
-                               TextWrapping="Wrap"/>
+				    <ComboBox ItemsSource="{Binding ErrorCorrectionOptions}"
+				              SelectedItem="{Binding ErrorCorrection}"/>
 
-                </StackPanel>
+				    <TextBlock Text="{Binding ErrorCorrectionDescription}"
+				               Classes="caption"
+				               TextWrapping="Wrap"/>
+
+				</StackPanel>
+
 
             </StackPanel>
 

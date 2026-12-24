@@ -1,3 +1,4 @@
+
 using QRCoder;
 using QrCatalogGenerator.Models;
 
@@ -9,10 +10,8 @@ namespace QrCatalogGenerator.Services.Qr;
 public sealed class QrCodeService
 {
     private const int DefaultPixelsPerModule = 8;
+    private const string DefaultErrorCorrection = "M";
 
-    /// <summary>
-    /// Creates a text payload from product information.
-    /// </summary>
     public string CreatePayload(Product product)
     {
         ArgumentNullException.ThrowIfNull(product);
@@ -33,15 +32,10 @@ public sealed class QrCodeService
             $"Пол: {product.Gender.Trim()}");
     }
 
-    /// <summary>
-    /// Generates a PNG image containing a product QR code.
-    /// </summary>
-    /// <param name="product">Product information.</param>
-    /// <param name="pixelsPerModule">Pixel size of each QR module.</param>
-    /// <returns>PNG image as a byte array.</returns>
     public byte[] GeneratePng(
         Product product,
-        int pixelsPerModule = DefaultPixelsPerModule)
+        int pixelsPerModule = DefaultPixelsPerModule,
+        string errorCorrection = DefaultErrorCorrection)
     {
         if (pixelsPerModule is < 1 or > 30)
         {
@@ -50,11 +44,22 @@ public sealed class QrCodeService
                 "Размер QR-кода должен быть от 1 до 30.");
         }
 
+        var eccLevel = errorCorrection?.Trim().ToUpperInvariant() switch
+        {
+            "L" => QRCodeGenerator.ECCLevel.L,
+            "M" => QRCodeGenerator.ECCLevel.M,
+            "Q" => QRCodeGenerator.ECCLevel.Q,
+            "H" => QRCodeGenerator.ECCLevel.H,
+            _ => throw new ArgumentException(
+                "Уровень коррекции должен быть L, M, Q или H.",
+                nameof(errorCorrection))
+        };
+
         var payload = CreatePayload(product);
 
         using var qrCodeData = QRCodeGenerator.GenerateQrCode(
             payload,
-            QRCodeGenerator.ECCLevel.M,
+            eccLevel,
             forceUtf8: true);
 
         using var qrCode = new PngByteQRCode(qrCodeData);

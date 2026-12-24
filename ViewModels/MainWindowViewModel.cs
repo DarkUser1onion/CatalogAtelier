@@ -349,13 +349,17 @@ public partial class MainWindowViewModel : ViewModelBase
             _settingsService,
             _themeService);
 
-        _qrSettingsPageViewModel = new QrSettingsPageViewModel(
-            _settings,
-            _settingsService,
-            size =>
-            {
-                SelectedQrPixelsPerModule = size;
-            });
+		_qrSettingsPageViewModel = new QrSettingsPageViewModel(
+		    _settings,
+		    _settingsService,
+		    size =>
+		    {
+		        SelectedQrPixelsPerModule = size;
+		    },
+		    () =>
+		    {
+		        UpdatePreview();
+		    });
 
         _generalSettingsPageViewModel =
             new GeneralSettingsPageViewModel(_settingsService);
@@ -437,14 +441,16 @@ public partial class MainWindowViewModel : ViewModelBase
             IsBusy = true;
             StatusMessage = "Создаём Excel с QR-кодами...";
 
-            var productsSnapshot = Products.ToList();
-            var qrSize = SelectedQrPixelsPerModule;
+			var productsSnapshot = Products.ToList();
+			var qrSize = SelectedQrPixelsPerModule;
+			var errorCorrection = _settings.QrErrorCorrection;
 
-            var result = await Task.Run(
-                () => _excelExportService.Export(
-                    productsSnapshot,
-                    outputPath,
-                    qrSize));
+			var result = await Task.Run(
+			    () => _excelExportService.Export(
+			        productsSnapshot,
+			        outputPath,
+			        qrSize,
+			        errorCorrection));
 
             StatusMessage =
                 $"Экспорт завершён! Создано QR-кодов: " +
@@ -482,9 +488,10 @@ public partial class MainWindowViewModel : ViewModelBase
 
 	        var payload = _qrCodeService.CreatePayload(product);
 
-	        var imageBytes = _qrCodeService.GeneratePng(
-	            product,
-	            SelectedQrPixelsPerModule);
+			var imageBytes = _qrCodeService.GeneratePng(
+			    product,
+			    SelectedQrPixelsPerModule,
+			    _settings.QrErrorCorrection);
 
 	        if (imageBytes.Length == 0)
 	        {
