@@ -1,90 +1,218 @@
-# QR Catalog Generator
+# Catalog Atelier
 
-Cross-platform desktop application for automatic QR code generation
-from Excel product catalogs.
+**Catalog Atelier** — кроссплатформенное настольное приложение для управления товарными каталогами, автоматической генерации QR-кодов и экспорта данных в Excel.
 
-## Project Status
+Проект разработан на языке C# с использованием платформы .NET 10 и графического фреймворка Avalonia UI.
 
-Early development.
+## О проекте
 
-## Description
+Приложение предназначено для упрощения работы с товарными каталогами, хранящимися в таблицах Excel.
 
-QR Catalog Generator is a desktop application built with C# and Avalonia UI.
+Пользователь может импортировать исходный каталог, просматривать товары, настраивать содержимое QR-кодов, проверять корректность их генерации и экспортировать готовую таблицу с изображениями QR-кодов.
 
-The application is intended to automate the generation of QR codes
-for product catalogs stored in Excel spreadsheets.
+Интерфейс приложения поддерживает персонализацию, адаптивную компоновку и несколько вариантов оформления.
 
-## Input Data
+## Основные возможности
 
-The source Excel workbook contains the following columns:
+### 1. Работа с каталогом
 
-| Column | Description |
-|---|---|
-| № | Product number |
-| Бренд | Product brand |
-| Наименование | Product name |
-| Пол | Product gender/category |
+- Импорт товарных каталогов из Excel (`.xlsx`).
+- Отображение товаров в структурированной таблице.
+- Автоматическое определение столбцов по названиям.
+- Проверка корректности исходных данных.
+- Обнаружение ошибок с указанием номеров строк.
+- Отображение количества импортированных и пропущенных записей.
+- Экспорт каталога с добавленными QR-кодами.
 
-## Planned Functionality
+### 2. Генератор QR-кодов
 
-- Import product catalogs from Excel (.xlsx).
-- Display imported products in a table.
-- Generate an individual QR code for each product.
-- Preview generated QR codes.
-- Export the original data with QR code images in an additional column.
-- Validate input data and report errors.
+- Генерация индивидуального QR-кода для каждого товара.
+- Предпросмотр QR-кода при выборе товара.
+- Два формата содержимого: Full и Compact.
+- Настройка уровня коррекции ошибок: L, M, Q, H.
+- Настройка размера модулей QR-кода.
+- Автоматическое считывание сгенерированного QR-кода.
+- Сравнение декодированных данных с исходной информацией.
 
-## QR Code Data Format
+### 3. Система оформления
 
-Planned QR code payload:
+Доступны четыре встроенные темы:
 
+- Editorial
+- Carbon
+- Swiss
+- Glass
+
+Поддерживается выбор пяти акцентных цветов:
+
+- Olive
+- Cobalt
+- Terracotta
+- Plum
+- Amber
+
+Дополнительные настройки:
+
+- Изменение масштаба интерфейса.
+- Выбор плотности расположения элементов.
+- Управление скруглением углов.
+- Настройка прозрачности окна.
+- Запрос системных эффектов размытия.
+
+Фактическая поддержка прозрачности и размытия зависит от операционной системы и оконного композитора.
+
+### 4. Сохранение настроек
+
+Настройки приложения сохраняются локально на устройстве пользователя в формате JSON.
+
+Хранятся выбранная тема, акцентный цвет, параметры интерфейса и настройки генерации QR-кодов.
+
+## Форматы QR-кодов
+
+Приложение поддерживает два варианта представления информации о товаре.
+
+**Full**
+
+Каждое поле записывается с новой строки и сопровождается названием:
+
+    №: 1024
     Бренд: Acqua di Parma
     Наименование: Colonia
     Пол: U
 
-## Technology Stack
+**Compact**
 
-- C#
-- .NET 10
-- Avalonia UI
-- MVVM architecture
-- QRCoder
-- ClosedXML
+Информация записывается одной строкой с разделителем:
 
-## Requirements
+    1024 | Acqua di Parma | Colonia | U
+
+Выбранный формат используется как при генерации QR-кода, так и при экспорте Excel.
+
+## Формат исходного Excel-файла
+
+Исходная таблица должна содержать четыре обязательных поля:
+
+| Поле | Поддерживаемые названия столбцов |
+|---|---|
+| Номер | №, НОМЕР, NUMBER, NO |
+| Бренд | БРЕНД, BRAND |
+| Наименование | НАИМЕНОВАНИЕ, НАЗВАНИЕ, NAME, PRODUCT |
+| Пол | ПОЛ, GENDER |
+
+Порядок расположения столбцов не имеет значения.
+
+Пустые строки игнорируются. Некорректные записи пропускаются с сохранением информации об ошибках.
+
+## Используемые технологии
+
+| Технология | Назначение |
+|---|---|
+| C# | Основной язык программирования |
+| .NET 10 | Платформа выполнения |
+| Avalonia UI 12 | Создание графического интерфейса |
+| MVVM | Архитектура приложения |
+| CommunityToolkit.Mvvm | Реализация MVVM |
+| ClosedXML | Работа с Excel |
+| QRCoder | Генерация QR-кодов |
+| ZXing.Net | Считывание и проверка QR-кодов |
+| ImageSharp | Обработка изображений |
+
+## Структура проекта
+
+    CatalogAtelier/
+    ├── Assets/                 Ресурсы приложения
+    ├── Models/                 Модели данных
+    ├── Services/
+    │   ├── Excel/              Импорт и экспорт Excel
+    │   ├── Qr/                 Генерация и проверка QR
+    │   ├── Settings/           Управление настройками
+    │   └── Theme/              Система оформления
+    ├── Styles/                 Стили и анимации
+    ├── ViewModels/
+    │   └── Pages/              Модели представления страниц
+    ├── Views/
+    │   └── Pages/              Представления интерфейса
+    ├── docs/                   Документация проекта
+    ├── examples/               Примеры исходных файлов
+    ├── tests/                  Тестовые материалы
+    ├── App.axaml               Конфигурация приложения
+    ├── Program.cs              Точка входа
+    └── QrCatalogGenerator.csproj
+
+## Требования
+
+Для разработки и запуска из исходного кода необходимы:
 
 - .NET 10 SDK
-- Linux, Windows or macOS
+- Git
+- Операционная система Windows, macOS или Linux
 
-## Build and Run
+Для распространения проекта планируется подготовка самостоятельных сборок с включённой средой выполнения .NET.
 
-Restore dependencies:
+## Установка и запуск из исходного кода
+
+Клонирование репозитория:
+
+    git clone https://github.com/DarkUser1onion/CatalogAtelier.git
+
+Переход в каталог проекта:
+
+    cd CatalogAtelier
+
+Восстановление зависимостей:
 
     dotnet restore
 
-Build:
+Сборка приложения:
 
-    dotnet build
+    dotnet build -c Release
 
-Run:
+Запуск:
 
     dotnet run
 
-## Project Structure
+## Публикация приложения
 
-- Models/ - application data models.
-- Services/Excel/ - Excel import and export.
-- Services/Qr/ - QR code generation.
-- ViewModels/ - presentation logic.
-- Views/ - application interface.
-- tests/ - automated tests.
-- examples/ - sample input data.
-- docs/ - project documentation.
+.NET поддерживает создание самостоятельных сборок для различных платформ.
 
-## Development
+Пример публикации для Linux x64:
 
-The project is under active development.
+    dotnet publish QrCatalogGenerator.csproj \
+      -c Release \
+      -r linux-x64 \
+      --self-contained true \
+      -o artifacts/linux-x64
 
-## License
+Основные целевые платформы:
 
-Not specified.
+| Операционная система | Runtime Identifier |
+|---|---|
+| Windows x64 | win-x64 |
+| Windows ARM64 | win-arm64 |
+| macOS Intel | osx-x64 |
+| macOS Apple Silicon | osx-arm64 |
+| Linux x64 | linux-x64 |
+| Linux ARM64 | linux-arm64 |
+
+Каждая платформа требует отдельной сборки и проверки.
+
+## Документация
+
+Дополнительная документация проекта размещается в каталоге `docs/`:
+
+- `docs/user-guide/` — руководство пользователя.
+- `docs/technical/` — техническая документация.
+- `docs/presentation/` — материалы презентации.
+- `docs/demonstration/` — материалы демонстрации.
+
+## Текущий статус проекта
+
+Основные функции приложения реализованы.
+
+Выполнена разработка интерфейса, импорт и экспорт Excel, генерация и проверка QR-кодов, система оформления и сохранение пользовательских настроек.
+
+Продолжается подготовка документации, тестовых материалов, установочных пакетов и релизной версии приложения.
+
+## Лицензия
+
+Лицензия проекта пока не определена. Условия использования и распространения будут установлены отдельно.
