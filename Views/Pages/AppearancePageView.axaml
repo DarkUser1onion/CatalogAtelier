@@ -492,13 +492,18 @@
 
                     <StackPanel Spacing="7">
 
-                        <CheckBox Content="Использовать размытие фона"
-                                  IsChecked="{Binding EnableBlur}"
-                                  IsEnabled="{Binding IsOpacityEnabled}"/>
+						<CheckBox Content="Запрашивать размытие фона"
+						          IsChecked="{Binding EnableBlur}"
+						          IsEnabled="{Binding IsOpacityEnabled}"/>
 
-                        <TextBlock Text="Зависит от возможностей оконного композитора."
-                                   Classes="caption"
-                                   TextWrapping="Wrap"/>
+						<TextBlock Text="На текущем Wayland backend размытие фона недоступно. Режим Acrylic сохраняет прозрачность, но без эффекта Blur."
+						           Classes="caption"
+						           TextWrapping="Wrap"/>
+
+						<TextBlock Text="Статус: прозрачность доступна · Blur недоступен"
+						           Classes="caption"
+						           Foreground="{DynamicResource WarningBrush}"
+						           TextWrapping="Wrap"/>
 
                     </StackPanel>
 
