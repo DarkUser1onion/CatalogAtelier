@@ -1,0 +1,11 @@
+- name: Главная
+  href: index.md
+
+- name: README
+  href: README.md
+
+- name: Руководство пользователя
+  href: docs/user-guide/USER-GUIDE.md
+
+- name: API Reference
+  href: api/
