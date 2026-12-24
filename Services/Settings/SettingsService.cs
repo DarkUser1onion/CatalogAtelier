@@ -159,7 +159,12 @@ public sealed class SettingsService
             QrErrorCorrection = NormalizeChoice(
                 settings.QrErrorCorrection,
                 "M",
-                "L", "M", "Q", "H")
+                "L", "M", "Q", "H"),
+
+            QrDataFormat = NormalizeChoice(
+                settings.QrDataFormat,
+                "Full",
+                "Full", "Compact")
         };
     }
 

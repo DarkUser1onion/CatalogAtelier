@@ -74,6 +74,19 @@
 
 				</StackPanel>
 
+				<StackPanel Spacing="12">
+				    <TextBlock Text="Формат данных QR"
+				               Classes="body"
+				               FontWeight="SemiBold"/>
+
+				    <ComboBox ItemsSource="{Binding DataFormatOptions}"
+				              SelectedItem="{Binding DataFormat}"/>
+
+				    <TextBlock Text="{Binding DataFormatDescription}"
+				               Classes="caption"
+				               TextWrapping="Wrap"/>
+				</StackPanel>
+
 
             </StackPanel>
 

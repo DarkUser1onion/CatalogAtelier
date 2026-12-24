@@ -33,4 +33,6 @@ public sealed class AppSettings
     public int QrPixelsPerModule { get; set; } = 8;
 
     public string QrErrorCorrection { get; set; } = "M";
+
+    public string QrDataFormat { get; set; } = "Full";
 }

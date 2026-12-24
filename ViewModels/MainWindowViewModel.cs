@@ -444,13 +444,15 @@ public partial class MainWindowViewModel : ViewModelBase
 			var productsSnapshot = Products.ToList();
 			var qrSize = SelectedQrPixelsPerModule;
 			var errorCorrection = _settings.QrErrorCorrection;
+			var dataFormat = _settings.QrDataFormat;
 
 			var result = await Task.Run(
 			    () => _excelExportService.Export(
 			        productsSnapshot,
 			        outputPath,
 			        qrSize,
-			        errorCorrection));
+			        errorCorrection,
+			        dataFormat));
 
             StatusMessage =
                 $"Экспорт завершён! Создано QR-кодов: " +
@@ -486,12 +488,15 @@ public partial class MainWindowViewModel : ViewModelBase
 	    {
 	        var product = SelectedProduct;
 
-	        var payload = _qrCodeService.CreatePayload(product);
+	        var payload = _qrCodeService.CreatePayload(
+	            product,
+	            _settings.QrDataFormat);
 
 			var imageBytes = _qrCodeService.GeneratePng(
 			    product,
 			    SelectedQrPixelsPerModule,
-			    _settings.QrErrorCorrection);
+			    _settings.QrErrorCorrection,
+			    _settings.QrDataFormat);
 
 	        if (imageBytes.Length == 0)
 	        {

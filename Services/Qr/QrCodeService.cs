@@ -12,7 +12,9 @@ public sealed class QrCodeService
     private const int DefaultPixelsPerModule = 8;
     private const string DefaultErrorCorrection = "M";
 
-    public string CreatePayload(Product product)
+    public string CreatePayload(
+        Product product,
+        string dataFormat = "Full")
     {
         ArgumentNullException.ThrowIfNull(product);
 
@@ -25,17 +27,37 @@ public sealed class QrCodeService
         if (string.IsNullOrWhiteSpace(product.Gender))
             throw new ArgumentException("Пол не указан.");
 
-        return string.Join("\n",
-            $"№: {product.Number}",
-            $"Бренд: {product.Brand.Trim()}",
-            $"Наименование: {product.Name.Trim()}",
-            $"Пол: {product.Gender.Trim()}");
+        var number = product.Number.ToString();
+        var brand = product.Brand.Trim();
+        var name = product.Name.Trim();
+        var gender = product.Gender.Trim();
+
+        return dataFormat?.Trim().ToUpperInvariant() switch
+        {
+            "FULL" => string.Join("\n",
+                $"№: {number}",
+                $"Бренд: {brand}",
+                $"Наименование: {name}",
+                $"Пол: {gender}"),
+
+            "COMPACT" => string.Join(" | ",
+                number,
+                brand,
+                name,
+                gender),
+
+            _ => throw new ArgumentException(
+                "Формат данных должен быть Full или Compact.",
+                nameof(dataFormat))
+        };
     }
+
 
     public byte[] GeneratePng(
         Product product,
         int pixelsPerModule = DefaultPixelsPerModule,
-        string errorCorrection = DefaultErrorCorrection)
+        string errorCorrection = DefaultErrorCorrection,
+        string dataFormat = "Full")
     {
         if (pixelsPerModule is < 1 or > 30)
         {
@@ -55,7 +77,7 @@ public sealed class QrCodeService
                 nameof(errorCorrection))
         };
 
-        var payload = CreatePayload(product);
+        var payload = CreatePayload(product, dataFormat);
 
         using var qrCodeData = QRCodeGenerator.GenerateQrCode(
             payload,

@@ -21,6 +21,12 @@ public sealed class QrSettingsPageViewModel : ViewModelBase
         "L", "M", "Q", "H"
     ];
 
+    public IReadOnlyList<string> DataFormatOptions { get; } =
+    [
+        "Full",
+        "Compact"
+    ];
+
     public string SizeDescription =>
         $"Текущий размер: {PixelsPerModule} пикселей на модуль.";
 
@@ -33,6 +39,32 @@ public sealed class QrSettingsPageViewModel : ViewModelBase
             "H" => "Максимальная коррекция. Восстанавливает около 30% данных.",
             _ => "Выберите уровень коррекции."
         };
+
+     public string DataFormat
+     {
+         get => _settings.QrDataFormat;
+         set
+         {
+             if (_settings.QrDataFormat == value)
+                 return;
+
+             _settings.QrDataFormat = value;
+
+             OnPropertyChanged();
+             OnPropertyChanged(nameof(DataFormatDescription));
+
+             _settingsService.Save(_settings);
+             _onQrSettingsChanged();
+         }
+     }
+
+     public string DataFormatDescription =>
+         DataFormat switch
+         {
+             "Full" => "Полная карточка: каждое поле отображается с новой строки.",
+             "Compact" => "Компактная карточка: все поля объединены в одну строку.",
+             _ => "Выберите формат данных."
+         };
 
     public int PixelsPerModule
     {
