@@ -37,7 +37,7 @@
                                Classes="body"/>
 
                     <TextBlock Grid.Column="1"
-                               Text="QR Catalog Generator"
+                               Text="{Binding ApplicationName}"
                                Foreground="{DynamicResource TextPrimaryBrush}"/>
 
                 </Grid>
@@ -51,6 +51,17 @@
                                Text="{Binding ApplicationVersion}"
                                Foreground="{DynamicResource TextPrimaryBrush}"/>
 
+                </Grid>
+
+                <Grid ColumnDefinitions="*,Auto">
+                
+                    <TextBlock Text="Разработчик"
+                               Classes="body"/>
+                
+                    <TextBlock Grid.Column="1"
+                               Text="{Binding Developer}"
+                               Foreground="{DynamicResource TextPrimaryBrush}"/>
+                
                 </Grid>
 
                 <Grid ColumnDefinitions="*,Auto">

@@ -2,10 +2,26 @@
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>QrCatalogGenerator</AssemblyName>
+    <RootNamespace>QrCatalogGenerator</RootNamespace>
+    
+    <Product>Catalog Atelier</Product>
+    <Title>Catalog Atelier</Title>
+    <Description>Кроссплатформенное приложение для управления товарными каталогами и генерации QR-кодов.</Description>
+    <Authors>DarkUser1onion</Authors>
+    
+    <Version>0.9.0</Version>
+    <AssemblyVersion>0.9.0.0</AssemblyVersion>
+    <FileVersion>0.9.0.0</FileVersion>
+    <InformationalVersion>0.9.0</InformationalVersion>
+    
+    <ApplicationIcon>Assets/catalog-atelier.ico</ApplicationIcon>
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ImplicitUsings>enable</ImplicitUsings>
     <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <Company>_segfault*</Company>
+    <RepositoryUrl>https://github.com/DarkUser1onion/CatalogAtelier</RepositoryUrl>
   </PropertyGroup>
 
   <ItemGroup>

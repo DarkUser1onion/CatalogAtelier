@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="512" height="512" viewBox="0 0 512 512">
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#202B48"/>
+      <stop offset="1" stop-color="#090F20"/>
+    </linearGradient>
+
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#45B9FF"/>
+      <stop offset="1" stop-color="#8B4DFF"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="12" y="12" width="488" height="488" rx="112"
+        fill="url(#bg)" stroke="#53658E" stroke-width="4"/>
+
+  <!-- QR finder corners -->
+  <g fill="none" stroke="url(#accent)"
+     stroke-width="20" stroke-linecap="round">
+    <path d="M170 112 H137 Q112 112 112 137 V170"/>
+    <path d="M342 112 H375 Q400 112 400 137 V170"/>
+    <path d="M112 342 V375 Q112 400 137 400 H170"/>
+  </g>
+
+  <!-- QR modules -->
+  <g fill="#F4F5FF">
+    <rect x="155" y="155" width="76" height="76" rx="5"/>
+    <rect x="168" y="168" width="50" height="50" fill="#111A30"/>
+    <rect x="181" y="181" width="24" height="24"/>
+
+    <rect x="281" y="155" width="76" height="76" rx="5"/>
+    <rect x="294" y="168" width="50" height="50" fill="#111A30"/>
+    <rect x="307" y="181" width="24" height="24"/>
+
+    <rect x="155" y="281" width="76" height="76" rx="5"/>
+    <rect x="168" y="294" width="50" height="50" fill="#111A30"/>
+    <rect x="181" y="307" width="24" height="24"/>
+
+    <rect x="250" y="254" width="20" height="20"/>
+    <rect x="277" y="254" width="20" height="20"/>
+    <rect x="304" y="254" width="20" height="20"/>
+    <rect x="250" y="281" width="20" height="20"/>
+    <rect x="304" y="281" width="20" height="20"/>
+    <rect x="250" y="308" width="20" height="20"/>
+    <rect x="277" y="308" width="20" height="20"/>
+    <rect x="304" y="308" width="20" height="20"/>
+    <rect x="250" y="335" width="20" height="20"/>
+  </g>
+
+  <!-- Atelier sparkle -->
+  <path d="M374 307
+           C380 341 392 353 427 359
+           C392 365 380 377 374 412
+           C368 377 356 365 321 359
+           C356 353 368 341 374 307Z"
+        fill="url(#accent)"/>
+
+</svg>
