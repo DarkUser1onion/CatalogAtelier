@@ -16,9 +16,9 @@ namespace QrCatalogGenerator.ViewModels;
 public partial class MainWindowViewModel : ViewModelBase
 {
     private readonly ExcelImportService _excelImportService;
+	private readonly QrVerificationService _qrVerificationService;
     private readonly QrCodeService _qrCodeService;
     private readonly ExcelExportService _excelExportService;
-
     private readonly SettingsService _settingsService;
     private readonly ThemeService _themeService;
     private readonly AppSettings _settings;
@@ -82,6 +82,17 @@ public partial class MainWindowViewModel : ViewModelBase
     {
         get => _previewPayload;
         private set => SetProperty(ref _previewPayload, value);
+    }
+
+    private string _previewVerificationStatus =
+        "Ожидает проверки QR-кода.";
+
+    public string PreviewVerificationStatus
+    {
+        get => _previewVerificationStatus;
+        private set => SetProperty(
+            ref _previewVerificationStatus,
+            value);
     }
 
     private string _statusMessage =
@@ -338,6 +349,7 @@ public partial class MainWindowViewModel : ViewModelBase
         _excelImportService = new ExcelImportService();
 
         _qrCodeService = new QrCodeService();
+        _qrVerificationService = new QrVerificationService();
 
         _excelExportService = new ExcelExportService(
             _qrCodeService);
@@ -472,7 +484,6 @@ public partial class MainWindowViewModel : ViewModelBase
 
 	private void UpdatePreview()
 	{
-	    // Detach the previous image before disposing it.
 	    var previousImage = PreviewImage;
 
 	    PreviewImage = null;
@@ -481,6 +492,7 @@ public partial class MainWindowViewModel : ViewModelBase
 	    if (SelectedProduct is null)
 	    {
 	        PreviewPayload = "Выберите товар для просмотра QR-кода.";
+	        PreviewVerificationStatus = "Нет данных для проверки.";
 	        return;
 	    }
 
@@ -492,11 +504,11 @@ public partial class MainWindowViewModel : ViewModelBase
 	            product,
 	            _settings.QrDataFormat);
 
-			var imageBytes = _qrCodeService.GeneratePng(
-			    product,
-			    SelectedQrPixelsPerModule,
-			    _settings.QrErrorCorrection,
-			    _settings.QrDataFormat);
+	        var imageBytes = _qrCodeService.GeneratePng(
+	            product,
+	            SelectedQrPixelsPerModule,
+	            _settings.QrErrorCorrection,
+	            _settings.QrDataFormat);
 
 	        if (imageBytes.Length == 0)
 	        {
@@ -504,11 +516,29 @@ public partial class MainWindowViewModel : ViewModelBase
 	                "Генератор вернул пустое изображение.");
 	        }
 
+	        // Verify that the generated QR can be decoded.
+	        try
+	        {
+	            var verification = _qrVerificationService.Verify(
+	                imageBytes,
+	                payload);
+
+	            PreviewVerificationStatus =
+	                !verification.IsReadable
+	                    ? "QR-код не удалось прочитать."
+	                    : verification.PayloadMatches
+	                        ? "Проверка пройдена: данные совпадают."
+	                        : "Ошибка: прочитанные данные не совпадают.";
+	        }
+	        catch (Exception verificationException)
+	        {
+	            PreviewVerificationStatus =
+	                $"Ошибка проверки: {verificationException.Message}";
+	        }
+
 	        using var stream = new MemoryStream(
 	            imageBytes,
 	            writable: false);
-
-	        stream.Position = 0;
 
 	        var bitmap = new Bitmap(stream);
 
@@ -519,6 +549,9 @@ public partial class MainWindowViewModel : ViewModelBase
 	    {
 	        PreviewPayload =
 	            $"Ошибка генерации QR-кода:\n{exception.Message}";
+
+	        PreviewVerificationStatus =
+	            "Проверка не выполнена.";
 	    }
 	}
 

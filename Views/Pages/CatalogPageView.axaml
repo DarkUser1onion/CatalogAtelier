@@ -211,6 +211,10 @@
 
                             </Border>
 
+                            <TextBlock Text="{Binding PreviewVerificationStatus}"
+                                       Classes="caption"
+                                       TextWrapping="Wrap"/>
+
                         </StackPanel>
 
                     </Grid>
