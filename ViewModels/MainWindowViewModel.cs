@@ -425,40 +425,55 @@ public partial class MainWindowViewModel : ViewModelBase
 
     // QR preview
 
-    private void UpdatePreview()
-    {
-        PreviewImage?.Dispose();
-        PreviewImage = null;
+	private void UpdatePreview()
+	{
+	    // Detach the previous image before disposing it.
+	    var previousImage = PreviewImage;
 
-        if (SelectedProduct is null)
-        {
-            PreviewPayload = "Выберите товар для просмотра QR-кода.";
-            return;
-        }
+	    PreviewImage = null;
+	    previousImage?.Dispose();
 
-        try
-        {
-            var payload = _qrCodeService.CreatePayload(
-                SelectedProduct);
+	    if (SelectedProduct is null)
+	    {
+	        PreviewPayload = "Выберите товар для просмотра QR-кода.";
+	        return;
+	    }
 
-            var imageBytes = _qrCodeService.GeneratePng(
-                SelectedProduct,
-                SelectedQrPixelsPerModule);
+	    try
+	    {
+	        var product = SelectedProduct;
 
-            using var stream = new MemoryStream(imageBytes);
+	        var payload = _qrCodeService.CreatePayload(product);
 
-            PreviewImage = new Bitmap(stream);
-            PreviewPayload = payload;
-        }
-        catch (Exception exception)
-        {
-            PreviewPayload =
-                $"Не удалось создать QR-код: {exception.Message}";
-        }
-    }
+	        var imageBytes = _qrCodeService.GeneratePng(
+	            product,
+	            SelectedQrPixelsPerModule);
 
+	        if (imageBytes.Length == 0)
+	        {
+	            throw new InvalidOperationException(
+	                "Генератор вернул пустое изображение.");
+	        }
+
+	        using var stream = new MemoryStream(
+	            imageBytes,
+	            writable: false);
+
+	        stream.Position = 0;
+
+	        var bitmap = new Bitmap(stream);
+
+	        PreviewImage = bitmap;
+	        PreviewPayload = payload;
+	    }
+	    catch (Exception exception)
+	    {
+	        PreviewPayload =
+	            $"Ошибка генерации QR-кода:\n{exception.Message}";
+	    }
+	}
+	
     // Settings persistence
-
     private void ApplyAndSaveSettings()
     {
         try
