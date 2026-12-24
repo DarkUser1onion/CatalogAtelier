@@ -48,7 +48,8 @@
                 Value="{DynamicResource BorderBrush}"/>
 
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="CornerRadius"
+                Value="{DynamicResource ButtonCornerRadius}"/>
         <Setter Property="Padding"
                 Value="{DynamicResource ButtonPadding}"/>
         <Setter Property="FontSize"
@@ -115,7 +116,8 @@
                 Value="{DynamicResource TextPrimaryBrush}"/>
         <Setter Property="BorderBrush"
                 Value="{DynamicResource BorderBrush}"/>
-        <Setter Property="CornerRadius" Value="7"/>
+        <Setter Property="CornerRadius"
+                Value="{DynamicResource InputCornerRadius}"/>
         <Setter Property="Padding"
                 Value="{DynamicResource TextBoxPadding}"/>
     </Style>
@@ -134,7 +136,8 @@
                 Value="{DynamicResource TextPrimaryBrush}"/>
         <Setter Property="BorderBrush"
                 Value="{DynamicResource BorderBrush}"/>
-        <Setter Property="CornerRadius" Value="7"/>
+        <Setter Property="CornerRadius"
+                Value="{DynamicResource InputCornerRadius}"/>
         <Setter Property="Padding"
                 Value="{DynamicResource ComboBoxPadding}"/>
     </Style>

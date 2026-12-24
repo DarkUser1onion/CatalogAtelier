@@ -120,13 +120,13 @@ public sealed class AppearancePageViewModel : ViewModelBase
         set
         {
             var normalized = Math.Clamp(value, 0.9, 1.25);
-    
+
             if (Math.Abs(_settings.UiScale - normalized) < 0.005)
                 return;
-    
+
             _settings.UiScale = normalized;
             OnPropertyChanged();
-    
+
             ApplyAndSave();
         }
     }
@@ -179,6 +179,21 @@ public sealed class AppearancePageViewModel : ViewModelBase
             ApplyAndSave();
         }
     }
+
+	public bool RoundedCorners
+	{
+	    get => _settings.RoundedCorners;
+	    set
+	    {
+	        if (_settings.RoundedCorners == value)
+	            return;
+
+	        _settings.RoundedCorners = value;
+	        OnPropertyChanged();
+
+	        ApplyAndSave();
+	    }
+	}
 
     public AppearancePageViewModel(
         AppSettings settings,

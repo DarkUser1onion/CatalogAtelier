@@ -482,6 +482,19 @@
 
                     </StackPanel>
 
+					<!-- ROUNDED CORNERS -->
+
+					<StackPanel Spacing="7">
+
+					    <CheckBox Content="Скруглённые углы"
+					              IsChecked="{Binding RoundedCorners}"/>
+
+					    <TextBlock Text="Управляет радиусом скругления элементов интерфейса."
+					               Classes="caption"
+					               TextWrapping="Wrap"/>
+
+					</StackPanel>
+
                     <Border Height="1"
                             Background="{DynamicResource BorderBrush}"/>
 

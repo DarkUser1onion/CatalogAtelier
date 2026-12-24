@@ -127,6 +127,7 @@ public sealed class ThemeService
         ApplyScale(resources, settings.UiScale);
 
 		ApplyDensity(resources, settings.UiDensity);
+		ApplyRadii(resources, settings.RoundedCorners);
         // Entire application window background.
         SetBrush(
             resources,
@@ -275,6 +276,26 @@ public sealed class ThemeService
 	    resources["ButtonPadding"] = dimensions.Button;
 	    resources["TextBoxPadding"] = dimensions.TextBox;
 	    resources["ComboBoxPadding"] = dimensions.ComboBox;
+	}
+
+	private static void ApplyRadii(
+	    IResourceDictionary resources,
+	    bool rounded)
+	{
+	    resources["RadiusSmall"] = new CornerRadius(
+	        rounded ? 5 : 0);
+
+	    resources["RadiusMedium"] = new CornerRadius(
+	        rounded ? 9 : 0);
+
+	    resources["RadiusLarge"] = new CornerRadius(
+	        rounded ? 14 : 0);
+
+	    resources["ButtonCornerRadius"] = new CornerRadius(
+	        rounded ? 8 : 0);
+
+	    resources["InputCornerRadius"] = new CornerRadius(
+	        rounded ? 7 : 0);
 	}
 
     private static void SetBrush(
