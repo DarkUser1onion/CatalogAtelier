@@ -2,6 +2,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:QrCatalogGenerator.ViewModels"
         x:Class="QrCatalogGenerator.Views.MainWindow"
+        xmlns:ctl="using:Avalonia.Controls"
+        ctl:WaylandProperties.AppId="catalog-atelier"
         x:DataType="vm:MainWindowViewModel"
         Title="Catalog Atelier"
         Icon="/Assets/catalog-atelier.ico"
