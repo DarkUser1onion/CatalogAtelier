@@ -1,0 +1,264 @@
+name: Build Catalog Atelier
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: catalog-atelier-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+
+  # =========================
+  # LINUX
+  # =========================
+
+  linux:
+    name: Linux x64 packages
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Determine version
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="$(dotnet msbuild QrCatalogGenerator.csproj \
+              -nologo -getProperty:Version)"
+          fi
+
+          echo "APP_VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Publish Linux
+        shell: bash
+        run: |
+          dotnet publish QrCatalogGenerator.csproj \
+            -c Release \
+            -r linux-x64 \
+            --self-contained true \
+            -p:UseAppHost=true \
+            -p:Version="$APP_VERSION" \
+            -p:AssemblyVersion="$APP_VERSION.0" \
+            -p:FileVersion="$APP_VERSION.0" \
+            -o artifacts/linux-x64
+
+      - name: Install packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y desktop-file-utils
+
+      - name: Build AppImage and DEB
+        run: |
+          bash packaging/linux/build-packages.sh "$APP_VERSION"
+
+      - name: Upload Linux packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-x64-packages
+          path: artifacts/installers/linux/*
+          if-no-files-found: error
+          retention-days: 30
+
+
+  # =========================
+  # WINDOWS
+  # =========================
+
+  windows:
+    name: Windows x64 installer
+    runs-on: windows-2025
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Determine version
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REF_TYPE -eq "tag") {
+              $version = $env:GITHUB_REF_NAME.Substring(1)
+          }
+          else {
+              $version = (dotnet msbuild QrCatalogGenerator.csproj `
+                  -nologo -getProperty:Version).Trim()
+          }
+
+          "APP_VERSION=$version" >> $env:GITHUB_ENV
+
+      - name: Publish Windows
+        shell: pwsh
+        run: |
+          dotnet publish QrCatalogGenerator.csproj `
+            -c Release `
+            -r win-x64 `
+            --self-contained true `
+            -p:UseAppHost=true `
+            -p:Version=$env:APP_VERSION `
+            -p:AssemblyVersion="$($env:APP_VERSION).0" `
+            -p:FileVersion="$($env:APP_VERSION).0" `
+            -o artifacts/windows/publish
+
+      - name: Install NSIS
+        shell: pwsh
+        run: |
+          choco install nsis `
+            --version=3.13.0 `
+            --yes `
+            --no-progress
+
+      - name: Build Windows installer
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory `
+            -Force artifacts/installers/windows | Out-Null
+
+          $compilerPaths = @(
+            "$env:ProgramFiles\NSIS\makensis.exe",
+            "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          )
+
+          $compiler = $compilerPaths |
+            Where-Object { Test-Path $_ } |
+            Select-Object -First 1
+
+          if (-not $compiler) {
+            $compiler = (Get-Command makensis.exe -ErrorAction Stop).Source
+          }
+
+          & $compiler `
+            "/DAPP_VERSION=$env:APP_VERSION" `
+            "packaging/windows/catalog-atelier.nsi"
+
+      - name: Upload Windows installer
+        uses: actions/upload-artifact@v7
+        with:
+          name: windows-x64-installer
+          path: artifacts/installers/windows/*.exe
+          if-no-files-found: error
+          retention-days: 30
+
+
+  # =========================
+  # MACOS
+  # =========================
+
+  macos:
+    name: macOS ${{ matrix.rid }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15-intel
+            rid: osx-x64
+
+          - os: macos-15
+            rid: osx-arm64
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Determine version
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="$(dotnet msbuild QrCatalogGenerator.csproj \
+              -nologo -getProperty:Version)"
+          fi
+
+          echo "APP_VERSION=$VERSION" >> "$GITHUB_ENV"
+
+      - name: Publish macOS
+        shell: bash
+        run: |
+          dotnet publish QrCatalogGenerator.csproj \
+            -c Release \
+            -r "${{ matrix.rid }}" \
+            --self-contained true \
+            -p:UseAppHost=true \
+            -p:Version="$APP_VERSION" \
+            -p:AssemblyVersion="$APP_VERSION.0" \
+            -p:FileVersion="$APP_VERSION.0" \
+            -o "artifacts/macos/${{ matrix.rid }}/publish"
+
+      - name: Build macOS DMG
+        shell: bash
+        run: |
+          bash packaging/macos/build-dmg.sh \
+            "${{ matrix.rid }}" \
+            "$APP_VERSION"
+
+      - name: Upload macOS DMG
+        uses: actions/upload-artifact@v7
+        with:
+          name: macos-${{ matrix.rid }}
+          path: artifacts/installers/macos/*.dmg
+          if-no-files-found: error
+          retention-days: 30
+
+
+  # =========================
+  # GITHUB RELEASE
+  # =========================
+
+  release:
+    name: Create GitHub Draft Release
+
+    if: startsWith(github.ref, 'refs/tags/v')
+
+    needs:
+      - linux
+      - windows
+      - macos
+
+    runs-on: ubuntu-24.04
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Download all packages
+        uses: actions/download-artifact@v8
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Publish draft release
+        uses: softprops/action-gh-release@v3
+        with:
+          draft: true
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: release-assets/*
