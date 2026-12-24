@@ -129,6 +129,10 @@ jobs:
             --yes `
             --no-progress
 
+          if ($LASTEXITCODE -ne 0) {
+            throw "NSIS installation failed."
+          }
+
       - name: Build Windows installer
         shell: pwsh
         run: |
@@ -148,9 +152,16 @@ jobs:
             $compiler = (Get-Command makensis.exe -ErrorAction Stop).Source
           }
 
+          $script = Join-Path $env:GITHUB_WORKSPACE `
+            "packaging/windows/catalog-atelier.nsi"
+
           & $compiler `
             "/DAPP_VERSION=$env:APP_VERSION" `
-            "packaging/windows/catalog-atelier.nsi"
+            $script
+
+          if ($LASTEXITCODE -ne 0) {
+            throw "NSIS installer creation failed."
+          }
 
       - name: Upload Windows installer
         uses: actions/upload-artifact@v7

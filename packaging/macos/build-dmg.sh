@@ -1,4 +1,3 @@
-cat > packaging/macos/build-dmg.sh <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -120,6 +119,3 @@ hdiutil create \
 rm -rf "$ICONSET"
 
 echo "Created macOS package successfully."
-EOF
-
-chmod +x packaging/macos/build-dmg.sh

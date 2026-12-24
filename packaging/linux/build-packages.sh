@@ -1,4 +1,3 @@
-cat > packaging/linux/build-packages.sh <<'EOF'
 #!/usr/bin/env bash
 set -euo pipefail
 
@@ -134,6 +133,3 @@ dpkg-deb --build --root-owner-group \
     "$OUTPUT/CatalogAtelier-${VERSION}-amd64.deb"
 
 echo "Created Linux packages successfully."
-EOF
-
-chmod +x packaging/linux/build-packages.sh
