@@ -55,6 +55,16 @@ Section "Install"
 
     File "${ROOT}\Assets\catalog-atelier.ico"
 
+    ; Include project and third-party license information.
+    SetOutPath "$INSTDIR"
+
+    File "${ROOT}\LICENSE"
+    File "${ROOT}\COPYRIGHT"
+    File "${ROOT}\THIRD-PARTY-NOTICES.md"
+
+    SetOutPath "$INSTDIR\licenses\third-party"
+    File /r "${ROOT}\licenses\third-party\*.*"
+
     WriteRegStr HKCU "Software\CatalogAtelier" "InstallDir" "$INSTDIR"
 
     CreateDirectory "$SMPROGRAMS\Catalog Atelier"

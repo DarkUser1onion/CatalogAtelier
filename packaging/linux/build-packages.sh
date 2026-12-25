@@ -15,6 +15,22 @@ mkdir -p "$OUTPUT"
 
 rm -rf "$APPDIR" "$DEB"
 
+# Copy project and third-party license information into a package.
+copy_project_licenses() {
+    local destination="$1"
+
+    mkdir -p "$destination/licenses/third-party"
+
+    install -m 644 \
+        "$ROOT/LICENSE" \
+        "$ROOT/COPYRIGHT" \
+        "$ROOT/THIRD-PARTY-NOTICES.md" \
+        "$destination/"
+
+    cp -a "$ROOT/licenses/third-party/." \
+        "$destination/licenses/third-party/"
+}
+
 # Build AppImage AppDir.
 
 mkdir -p \
@@ -23,6 +39,8 @@ mkdir -p \
     "$APPDIR/usr/share/icons/hicolor/512x512/apps"
 
 cp -a "$PUBLISH/." "$APPDIR/usr/bin/"
+
+copy_project_licenses "$APPDIR/usr/share/doc/catalog-atelier"
 
 cp "$ROOT/Assets/catalog-atelier.png" \
    "$APPDIR/catalog-atelier.png"
@@ -87,6 +105,8 @@ mkdir -p \
     "$DEB/usr/share/icons/hicolor/512x512/apps"
 
 cp -a "$PUBLISH/." "$DEB/opt/catalog-atelier/"
+
+copy_project_licenses "$DEB/usr/share/doc/catalog-atelier"
 
 cat > "$DEB/usr/bin/catalog-atelier" <<'LAUNCHER'
 #!/bin/sh

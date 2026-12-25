@@ -58,6 +58,20 @@ iconutil -c icns "$ICONSET" \
 
 cp -R "$PUBLISH/." "$APP/Contents/MacOS/"
 
+# Include project and third-party license information in the app bundle.
+LICENSES="$APP/Contents/Resources"
+
+mkdir -p "$LICENSES/licenses/third-party"
+
+install -m 644 \
+    "$ROOT/LICENSE" \
+    "$ROOT/COPYRIGHT" \
+    "$ROOT/THIRD-PARTY-NOTICES.md" \
+    "$LICENSES/"
+
+cp -a "$ROOT/licenses/third-party/." \
+    "$LICENSES/licenses/third-party/"
+
 chmod +x "$APP/Contents/MacOS/QrCatalogGenerator"
 
 # Create Info.plist.

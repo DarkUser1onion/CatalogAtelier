@@ -27,12 +27,24 @@
           "docs/**/*.md",
           "toc.yml"
         ]
+      },
+      {
+        "files": [
+          "THIRD-PARTY-NOTICES.md"
+        ]
       }
     ],
     "resource": [
       {
         "files": [
           "docs/**/images/**"
+        ]
+      },
+      {
+        "files": [
+          "LICENSE",
+          "COPYRIGHT",
+          "licenses/third-party/**"
         ]
       }
     ],

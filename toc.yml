@@ -7,5 +7,11 @@
 - name: Руководство пользователя
   href: docs/user-guide/USER-GUIDE.md
 
+- name: Техническая документация
+  href: docs/technical/LICENSING.md
+
+- name: Сторонние компоненты и лицензии
+  href: THIRD-PARTY-NOTICES.md
+
 - name: API Reference
   href: api/
