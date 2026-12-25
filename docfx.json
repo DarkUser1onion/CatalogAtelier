@@ -37,7 +37,8 @@
     "resource": [
       {
         "files": [
-          "docs/**/images/**"
+          "docs/**/images/**",
+          "docs/demonstration/screenshots/**"
         ]
       },
       {
