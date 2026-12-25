@@ -8,7 +8,11 @@
   href: docs/user-guide/USER-GUIDE.md
 
 - name: Техническая документация
-  href: docs/technical/LICENSING.md
+  items:
+    - name: Архитектура проекта
+      href: docs/technical/ARCHITECTURE.md
+    - name: Лицензирование
+      href: docs/technical/LICENSING.md
 
 - name: Сторонние компоненты и лицензии
   href: THIRD-PARTY-NOTICES.md
